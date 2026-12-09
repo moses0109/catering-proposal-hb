@@ -359,6 +359,53 @@ nav a.go .sm{display:none}
 }
 
 @media print{nav,.controls{display:none}}
+
+/* v9: control panel mock */
+.panel{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.panel .ph{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--tint)}
+.panel .ph b{font:700 18px "Josefin Sans";color:var(--deep);padding-top:3px}
+.sw{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--good);background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px 6px 8px;cursor:pointer;min-height:44px}
+.sw i{width:40px;height:24px;border-radius:12px;background:var(--good);position:relative;transition:background .2s}
+.sw i:after{content:"";position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.off{color:var(--bad)}.sw.off i{background:#c9c4b8}.sw.off i:after{left:3px}
+.pbody{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}
+.pstats{padding:20px 22px;border-right:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.pst{background:var(--paper);border-radius:12px;padding:12px 14px}
+.pst .v{font:700 28px "Josefin Sans";color:var(--deep);line-height:1.1;padding-top:3px}
+.pst .l{font-size:13px;color:var(--muted)}
+.plist{padding:8px 0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 22px;border-top:1px solid #f0ece3}
+.prow:first-child{border-top:0}
+.prow .t{font-weight:600;font-size:15.5px}
+.prow .m{font-size:13.5px;color:var(--muted);grid-column:1}
+.prow .s{grid-row:1 / span 2;grid-column:2;font-size:12.5px;font-weight:600;border-radius:20px;padding:5px 11px;white-space:nowrap}
+.s.ready{background:var(--good-bg);color:var(--good)}.s.wait{background:#fff4e5;color:#9a5b00}.s.team{background:#e8f1fb;color:#1d5fa6}.s.paused{background:#f1efea;color:var(--muted)}
+.pnote{padding:12px 22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);background:#fcfbf8}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.pts div{border-top:3px solid var(--green);padding-top:14px}
+.pts h3{font-size:18px;color:var(--deep);margin-bottom:6px}
+.pts p{font-size:15.5px;color:var(--muted)}
+.promise{margin-top:26px;background:var(--good-bg);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:start}
+.promise .pi{width:46px;height:46px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;grid-row:1 / span 3}
+.promise .pi svg{width:24px;height:24px}
+.promise .gt{font:700 13px "Josefin Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--good)}
+.promise p{font-size:17px;color:var(--ink);font-weight:500}
+.promise small{font-size:13.5px;color:var(--muted)}
+.need{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.need h3{font-size:19px;color:var(--deep);margin-bottom:10px}
+.need ol{padding-left:22px;display:grid;gap:6px;font-size:16px}
+.need small{color:var(--muted);font-size:13.5px}
+.explain{margin-top:22px;background:var(--tint);border-radius:16px;padding:20px 22px;max-width:900px}
+.explain b{display:block;font:700 17px "Josefin Sans";color:var(--deep);margin-bottom:6px;padding-top:2px}
+.explain p{font-size:16px;color:var(--ink)}
+@media (max-width:860px){
+  .pbody{grid-template-columns:minmax(0,1fr)}
+  .pstats{border-right:0;border-bottom:1px solid var(--line)}
+  .pts{grid-template-columns:minmax(0,1fr)}
+  .prow{padding:12px 18px}
+  .panel .ph,.pnote{padding-left:18px;padding-right:18px}
+}
+@media (max-width:420px){.promise{grid-template-columns:minmax(0,1fr)}.promise .pi{grid-row:auto}}
 </style>
 </head>
 <body>
@@ -403,7 +450,8 @@ nav a.go .sm{display:none}
     <li>Google shows Holesome for bagels, not for kosher catering. We fix the listing so it can show.</li>
     <li>A WhatsApp catering line, so every catering message gets an answer, even at 9:47 on a Tuesday night.</li>
     <li>Avremel gets a ready inquiry, then quotes and books like today.</li>
-    <li>Two options: the WhatsApp line alone, or the line plus the Google work, with a guarantee.</li>
+    <li>A simple control panel: see every day's messages and inquiries, and pause the assistant with one switch.</li>
+    <li>Two options: the WhatsApp line alone, or the line plus the Google work. Both come with a promise on answer time.</li>
   </ol>
 </div></div></section>
 <section id="heard" class="white"><div class="wrap">
@@ -496,7 +544,7 @@ nav a.go .sm{display:none}
     <div>
       <div class="steps">
         <div class="step"><b>1</b><div><h3>A customer taps "WhatsApp us"</h3><p>On your Google listing, Instagram or website. Each place gets its own link, so most inquiries show where they came from. The rest are counted as "unknown".</p></div></div>
-        <div class="step"><b>2</b><div><h3>Your team answers when they can</h3><p>In WhatsApp, like any chat. Once someone on your team replies, the assistant stays out of that chat.</p></div></div>
+        <div class="step"><b>2</b><div><h3>Your team answers when they can</h3><p>In WhatsApp, like any chat. The moment someone on your team sends a message, the assistant stops in that chat. If it was about to answer, that answer is not sent.</p></div></div>
         <div class="step"><b>3</b><div><h3>When nobody can, the assistant answers</h3><p>Closed days, after hours, a busy rush. It says it is an automated assistant, asks the date, headcount, address, style and dietary needs. It never gives a price, and kosher or allergy questions go to a person.</p></div></div>
         <div class="step"><b>4</b><div><h3>Avremel gets a ready inquiry</h3><p>Everything in one short summary, plus the full chat in WhatsApp. He quotes and books, like today.</p></div></div>
       </div>
@@ -517,7 +565,37 @@ nav a.go .sm{display:none}
   </div>
 </div></section>
 
-<section id="line" class="white"><div class="wrap">
+
+<section id="panel" class="white"><div class="wrap">
+  <span class="eyebrow">Your control panel</span>
+  <h2>See every message. <span>Pause the assistant any time.</span></h2>
+  <p class="lead">A simple page on your phone or computer, with a private login. It shows each day's messages and inquiries, and one switch turns the assistant off and on.</p>
+  <div class="panel">
+    <div class="ph"><b>Holesome catering · today</b><button class="sw" id="sw" type="button" aria-pressed="true"><i></i><span>Assistant on</span></button></div>
+    <div class="pbody">
+      <div class="pstats">
+        <div class="pst"><div class="v">23</div><div class="l">Messages today</div></div>
+        <div class="pst"><div class="v">4</div><div class="l">New catering inquiries</div></div>
+        <div class="pst"><div class="v">9</div><div class="l">Answered by the assistant</div></div>
+        <div class="pst"><div class="v">14</div><div class="l">Answered by your team</div></div>
+      </div>
+      <div class="plist">
+        <div class="prow"><div class="t">Office breakfast, 40 people</div><div class="m">Thu the 17th · from your Google listing · 9:47 PM</div><span class="s ready">Ready to quote</span></div>
+        <div class="prow"><div class="t">Bris breakfast, about 80</div><div class="m">Sun the 20th · from Instagram · 7:15 AM</div><span class="s wait">Waiting on address</span></div>
+        <div class="prow"><div class="t">Office lunch, 25 people</div><div class="m">Tue the 22nd · from your website · 11:02 AM</div><span class="s team">Avremel replied</span></div>
+        <div class="prow"><div class="t">Birthday, about 30</div><div class="m">Date not set · typed the number in · 1:30 PM</div><span class="s paused">Paused in this chat</span></div>
+      </div>
+    </div>
+    <div class="pnote">Sample layout with made-up numbers. Tap the switch to see it turn off.</div>
+  </div>
+  <div class="pts">
+    <div><h3>Take over by replying</h3><p>Answer any chat in WhatsApp as usual. The assistant stops in that chat the moment your message goes out, and stays out until you turn it back on.</p></div>
+    <div><h3>Pause everything, or one chat</h3><p>One switch for the whole line, for a holiday or a busy week. Or pause a single chat you want to handle yourself.</p></div>
+    <div><h3>Every inquiry in one list</h3><p>Date, headcount, where it came from and where it stands. The same numbers go into Menachem's monthly page.</p></div>
+  </div>
+</div></section>
+
+<section id="line"><div class="wrap">
   <span class="eyebrow">Your catering line</span>
   <h2>WhatsApp on your number if it can. <span>A new catering number if it can't.</span></h2>
   <p class="lead">Your main line most likely runs over the internet, and WhatsApp does not normally accept those lines. We have a method to try it, and a fallback if it doesn't work. Either way, your number is never moved and your phones are never off.</p>
@@ -528,10 +606,11 @@ nav a.go .sm{display:none}
   <div class="same">Either way it works the same: your team sees every chat in the WhatsApp Business app on one smartphone at the shop, and the line, the account and every chat are in Holesome's name. This starts with catering. If you later want the store's customers on WhatsApp too, it runs on the same setup.</div>
 </div></section>
 
-<section id="included"><div class="wrap">
+<section id="included" class="white"><div class="wrap">
   <span class="eyebrow">What's included</span>
   <h2>The Google catering work, line by line.</h2>
-  <p class="lead">Everything here happens on your Google listing and the directories customers use. None of it touches your website or needs your web team, apart from one page of wording we hand them.</p>
+  <p class="lead">Almost all of it happens on your Google listing and the directories customers use. The one website piece is a catering page, which we put up ourselves.</p>
+  <div class="explain"><b>What "Google work" means, in plain words</b><p>When someone searches "kosher catering crown heights", Google shows three places on a map at the top. Google says it picks them by how well a listing matches the search, how close it is, and how well known the business is, and reviews are part of that. So the work is on your listing: the right categories and services, real catering photos, regular posts, and every review answered. No blog posts and no extra websites. For a local caterer, the map listing is where this work counts most.</p></div>
   <div class="incl">
     <div class="ibox"><h3>Setup</h3><div class="when">Once, at the start. Google can take some days to approve edits.</div>
       <ul class="ticks">
@@ -540,7 +619,7 @@ nav a.go .sm{display:none}
         <li>Catering photos from your real spreads</li>
         <li>A message link to your catering line on the listing, where Google allows it, plus Instagram</li>
         <li>Same name, address, hours and phone on Apple Maps, Bing, Yelp and Facebook</li>
-        <li>Catering wording for your website's catering page, ready for your web team to paste</li>
+        <li>A catering page on your website, written and put up by us<small>With an editor login for that page only. We change nothing else on the site.</small></li>
         <li>A day-one search check, so we all know the starting line</li>
       </ul>
     </div>
@@ -555,13 +634,13 @@ nav a.go .sm{display:none}
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Not included:</b> a new website or extra sites, paid ads, and blog posts. Blog posts can be added once your new website is live.</p>
+  <p class="notinc"><b>Not included:</b> a new website or extra sites, paid ads, and blog posts.</p>
 </div></section>
 
-<section id="monthly" class="white"><div class="wrap">
+<section id="monthly"><div class="wrap">
   <span class="eyebrow">What you will see each month</span>
   <h2>One page, so you can see what is working.</h2>
-  <p class="lead">Menachem gets it once a month. No login, no dashboard to learn.</p>
+  <p class="lead">Menachem gets it by email once a month, no login needed. The control panel shows the day to day.</p>
   <div class="report">
     <div class="rh"><b>Holesome catering · monthly page</b><span>Sample layout. Blank cells fill in after launch.</span></div>
     <div class="rgrid">
@@ -606,15 +685,28 @@ nav a.go .sm{display:none}
   </div>
 </div></section>
 
-<section id="not"><div class="wrap">
+<section id="not" class="white"><div class="wrap">
   <span class="eyebrow">What we are not doing</span>
   <h2>What you already have stays as it is.</h2>
   <div class="nots">
-    <div><h3>No new website</h3><p>Your website is your web team's. We hand them one page of catering wording, and that's it.</p></div>
+    <div><h3>No new website</h3><p>Your website stays your web team's. We add one catering page, with your OK, and touch nothing else.</p></div>
     <div><h3>No change to your main line</h3><p>Your number is never moved and your phones are never off.</p></div>
-    <div><h3>No new software to learn</h3><p>Your team answers in WhatsApp, the app they already know.</p></div>
+    <div><h3>No new software to learn</h3><p>Your team answers in WhatsApp, the app they already know. The control panel is one page with one switch.</p></div>
     <div><h3>No prices, kosher or allergy answers from the assistant</h3><p>Those always come from a person on your team.</p></div>
   </div>
+</div></section>
+
+
+<section id="next"><div class="wrap">
+  <span class="eyebrow">Where this goes next</span>
+  <h2>It starts with inquiries. <span>Later it can follow up after the event.</span></h2>
+  <p class="lead">Once the line is running, the same assistant can stay in touch after each job. These are add-ons, priced when you want them.</p>
+  <div class="pts">
+    <div><h3>The day after the event</h3><p>A short check-in: how did it go, and anything to do better next time? Every answer goes to Avremel.</p></div>
+    <div><h3>A review request</h3><p>A link to leave a Google review, sent to every customer, whatever they said in the check-in, as Google requires.</p></div>
+    <div><h3>Next year's event</h3><p>For customers who say yes to reminders, a note before their yearly event, so they book with you again.</p></div>
+  </div>
+  <div class="explain"><b>It gets sharper as it goes</b><p>Every month we read the questions customers actually asked and update what the assistant knows about your menu, events and policies. We update it by hand, so you always know what it knows.</p></div>
 </div></section>
 
 <section id="worth" class="white"><div class="wrap">
@@ -639,7 +731,15 @@ nav a.go .sm{display:none}
     <div class="tl"><div class="d">Day 1</div><h3>We start</h3><p>We try WhatsApp on your current number. If it won't connect, we set up the new catering number within days.</p></div>
     <div class="tl"><div class="d">Week 1</div><h3>The line opens</h3><p>Customers can already WhatsApp you, with a greeting, an after-hours message and your menu. Google listing edits go in.</p></div>
     <div class="tl"><div class="d">Weeks 2 to 6</div><h3>The assistant joins</h3><p>The connection needs at least a week of normal use first, sometimes longer. Then the assistant connects and we test it with your team.</p></div>
-    <div class="tl"><div class="d">By day 45</div><h3>Fully live</h3><p>The monthly fee starts here, and so does the 90-day guarantee.</p></div>
+    <div class="tl"><div class="d">By day 45</div><h3>Fully live</h3><p>The monthly fee starts here, and so does the answer-time promise.</p></div>
+  </div>
+  <div class="need"><h3>What we need from you to start</h3>
+    <ol>
+      <li>One smartphone at the shop for the WhatsApp Business app.</li>
+      <li>30 minutes with Avremel: menu, event types, and what the assistant may and may not say.</li>
+      <li>Your phone company on a short call, if we try WhatsApp on your current number.</li>
+      <li>Option 2 only: manager access on your Google listing (you stay the owner), and an editor login to your website for the catering page.</li>
+    </ol>
   </div>
 </div></section>
 
@@ -655,6 +755,7 @@ nav a.go .sm{display:none}
         <li>The assistant for after hours, closed days and busy rushes</li>
         <li>Ready inquiries handed to Avremel</li>
         <li>Every inquiry counted, with where it came from when the link shows it</li>
+        <li>The control panel: every message and inquiry, and a pause switch</li>
         <li>The one-page monthly report</li>
       </ul>
     </div>
@@ -664,10 +765,17 @@ nav a.go .sm{display:none}
       <ul class="ticks">
         <li>Everything in Option 1</li>
         <li>The full Google catering setup</li>
-        <li>The monthly Google work: posts, review replies, review requests, search checks</li>
+        <li>A catering page on your website, written and put up by us</li>
+        <li>Your details made the same on Apple Maps, Bing, Yelp and Facebook</li>
+        <li>The monthly Google work: 4 posts, a reply to every review, review requests, search checks</li>
+        <li>Google numbers and catering searches added to the monthly report</li>
       </ul>
-      <div class="guar"><div class="gt">The guarantee</div><p>10 catering inquiries on your catering line in the first 90 days after it is fully live. If we are under 10 on day 90, the monthly fee is waived until we reach 10, for up to 3 months.</p><small>An inquiry is a new customer who asks about a catering order on the catering line, on top of the calls you already get. Repeat messages from the same person, spam and our tests do not count. Every one is listed on the monthly report, and you can read each chat in WhatsApp. The guarantee holds while our links stay where we put them.</small></div>
     </div>
+  </div>
+  <div class="promise"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div class="gt">Our promise, on both options</div>
+    <p>Every catering message gets a first answer within 5 minutes, any hour, while the assistant is on. If one waits longer, you don't pay that month's fee.</p>
+    <small>Every message time is logged in your control panel, so you can check it yourself. Times you have paused the assistant, and outages of WhatsApp itself, don't count.</small>
   </div>
   <div class="terms">
     <div><b>How you pay</b>Half the setup to start, half when it's live.</div>
@@ -734,6 +842,7 @@ playBtn.onclick=()=>{if(running)return;if(i>=S.length){reset();S.slice(0,3).forE
 document.getElementById('reset').onclick=()=>{reset();S.slice(0,3).forEach(add);i=3};
 S.slice(0,3).forEach(add);i=3;
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!running&&i<S.length){running=true;step();io.disconnect()}},{threshold:.55});io.observe(document.querySelector('.phone'))}
+const sw=document.getElementById('sw');if(sw){sw.onclick=()=>{const off=sw.classList.toggle('off');sw.setAttribute('aria-pressed',String(!off));sw.querySelector('span').textContent=off?'Assistant paused':'Assistant on'}}
 </script>
 </body>
 </html>
