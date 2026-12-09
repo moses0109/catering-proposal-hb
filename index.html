@@ -408,6 +408,22 @@ nav a.go .sm{display:none}
 }
 @media (max-width:420px){.promise{grid-template-columns:minmax(0,1fr)}.promise .pi{grid-row:auto}}
 
+/* v12 */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+.shots figcaption{font-size:15px;color:var(--ink);margin-top:8px}
+.sf2{font-size:13.5px;color:var(--muted);margin-top:10px}
+.roi{margin-top:34px;border-top:1px solid var(--line);padding-top:24px}
+.roi label{font-size:17px;color:var(--ink)}
+.roi input{width:100%;margin:14px 0;accent-color:var(--orange-dk)}
+.roiout{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.roiout div{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
+.roiout span{display:block;font-size:14px;color:var(--muted)}
+.roiout b{font-size:26px;color:var(--ink)}
+.roiout .net b{color:var(--good)}
+.roi small{display:block;margin-top:10px;font-size:13.5px;color:var(--muted)}
+@media (max-width:700px){.shots,.roiout{grid-template-columns:1fr}}
 /* v10 */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .facts .stat{background:var(--paper)}
@@ -455,7 +471,7 @@ nav a.go .sm{display:none}
 
 <section style="padding:0 0 10px"><div class="wrap">
   <div class="stats">
-    <div class="stat"><div class="n">956</div><div class="t">Google reviews. The three places Google shows for "kosher catering crown heights" have 455 combined.</div></div>
+    <div class="stat"><div class="n">957</div><div class="t">Google reviews. The three places Google shows for "kosher catering crown heights" have 455 combined.</div></div>
     <div class="stat"><div class="n">#1</div><div class="t">On the map for "bagels crown heights".</div></div>
     <div class="stat"><div class="n bad">Not shown</div><div class="t">For "kosher catering crown heights". Checked December 8, 2026.</div></div>
   </div>
@@ -468,7 +484,7 @@ nav a.go .sm{display:none}
     <li>A WhatsApp catering line, so every catering message gets an answer, even at 9:47 on a Tuesday night.</li>
     <li>Avremel gets a ready inquiry, then quotes and books like today.</li>
     <li>A simple control panel: see every day's messages and inquiries, and pause the assistant with one switch.</li>
-    <li>Two options: the WhatsApp line alone, or the line plus the Google work. Both come with a way out at month 4 if the line is not bringing in inquiries, and an 8-month minimum that starts only when the assistant is live and answering.</li>
+    <li>Two options: the WhatsApp line alone, or the line plus the Google work. Both have an 8-month minimum that starts only when the assistant is live and answering.</li>
   </ol>
 </div></div></section>
 <section id="heard" class="white"><div class="wrap">
@@ -488,8 +504,8 @@ nav a.go .sm{display:none}
   <div class="foundgrid">
     <div class="score">
       <div class="sh"><span>Google search check</span><span>December 8, 2026 · from Crown Heights</span></div>
-      <div class="row g"><span class="pill">Showing</span><span class="term">"bagels crown heights"</span><span class="res"><b>#1 on the map.</b> 956 Google reviews.</span></div>
-      <div class="row g"><span class="pill">Showing</span><span class="term">"bagel catering crown heights"</span><span class="res"><b>#3 on the map.</b></span></div>
+      <div class="row g"><span class="pill">Showing</span><span class="term">"bagels crown heights"</span><span class="res"><b>#1 on the map.</b> 957 Google reviews.</span></div>
+      <div class="row g"><span class="pill">Showing</span><span class="term">"bagel catering crown heights"</span><span class="res"><b>#2 on the map.</b> Behind a bagel shop with 739 reviews.</span></div>
       <div class="row r"><span class="pill">Missing</span><span class="term">"kosher catering crown heights"</span><span class="res"><b>Not on the map or page one.</b> The three places shown have 144, 114 and 197 reviews.</span></div>
       <div class="row r"><span class="pill">Missing</span><span class="term">"kosher dairy catering brooklyn"</span><span class="res"><b>Not on the map or page one.</b></span></div>
       <div class="sf">Results move a little with who searches and from where. These are the results we saw on December 8, 2026.</div>
@@ -497,10 +513,15 @@ nav a.go .sm{display:none}
     <div class="read">
       <h3>Why this happens</h3>
       <p>In Google's results, Holesome shows as a <span class="cat">Bagel shop</span>, which is why it wins bagel searches. The places that show for kosher catering show as <span class="cat">Kosher</span> or <span class="cat">Caterer</span>.</p>
-      <p>Google says categories affect who it shows. That is the most likely reason Holesome is missing here, even with 956 reviews against 144, 114 and 197. Checking the full category list on the listing is the first thing we do with you.</p>
+      <p>Google says categories affect who it shows. That is the most likely reason Holesome is missing here, even with 957 reviews against 144, 114 and 197. Checking the full category list on the listing is the first thing we do with you.</p>
       <p class="gq">"The categories you select affect your local ranking."<small>Google Business Profile Help</small></p>
     </div>
   </div>
+  <div class="shots">
+    <figure><img src="img/search-bagels.jpg" alt="Google results for bagels crown heights, with Holesome Bagels first" loading="lazy"><figcaption><b>"bagels crown heights"</b> Holesome is first.</figcaption></figure>
+    <figure><img src="img/search-kosher-catering.jpg" alt="Google results for kosher catering crown heights, without Holesome" loading="lazy"><figcaption><b>"kosher catering crown heights"</b> Holesome is not there. The three shown have 144, 197 and 114 reviews. Holesome has 957.</figcaption></figure>
+  </div>
+  <p class="sf2">Real Google screenshots, taken December 8, 2026 from Crown Heights.</p>
 </div></section>
 
 <section id="plan" class="white"><div class="wrap">
@@ -764,6 +785,16 @@ nav a.go .sm{display:none}
       <div class="bar wa"><div class="bl"><b>Option 1, 8 months, WhatsApp line</b><span>$4,050</span></div><div class="bt"><div class="bf"></div></div></div>
     </div>
   </div>
+  <div class="roi">
+    <label for="jobs"><b>Extra catering jobs over the 8 months:</b> <output id="jobsv">3</output></label>
+    <input type="range" id="jobs" min="0" max="12" step="1" value="3" aria-describedby="roiout">
+    <div class="roiout" id="roiout">
+      <div><span>Extra catering sales</span><b id="rs">$19,500</b></div>
+      <div><span>Cost of both, 8 months</span><b>$10,000</b></div>
+      <div class="net"><span>Left over, in sales</span><b id="rn">$9,500</b></div>
+    </div>
+    <small>Uses $6,500 a job, the middle of the average Avremel gave us. This is sales, not profit. Move the slider to your own number.</small>
+  </div>
 </div></section>
 
 <section id="when"><div class="wrap">
@@ -822,14 +853,8 @@ nav a.go .sm{display:none}
     </div>
   </div>
   <p class="notinc"><b>Taken separately:</b> the Google work alone is $750 setup and $750 a month. The two bought separately cost $10,800 over 8 months. Together they cost $10,000.</p>
-  <div class="promise"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-    <div class="gt">Our promise, on both options</div>
-    <p>If by the end of month 4 your catering line has not brought in at least 10 complete catering inquiries, with date, headcount and address, you can cancel the remaining months with no fee.</p>
-    <p>Step 1 is connecting your line. If WhatsApp will not connect it after two tries, Step 1 is refunded and nothing else is owed.</p>
-    <small>Every inquiry is logged in your control panel, so you can count them yourself.</small>
-  </div>
   <div class="terms">
-    <div><b>How you pay</b>Step 1, connecting your line, is paid at the start. The rest of the setup is due only after your line is connected.</div>
+    <div><b>How you pay</b>Step 1, connecting your line, is paid at the start. The rest of the setup is due only after your line is connected and answering. If WhatsApp cannot connect your number, Step 1 comes back to you.</div>
     <div><b>How long</b>8-month minimum, starting the day the assistant is live and answering. Month to month after that.</div>
     <div><b>Your customers' data</b>Names, numbers, event details and chats are kept only to run your line. They are yours, never sold, never used to train any AI, and deleted on request.</div>
     <div><b>What the fee covers</b>Everything above, including the WhatsApp connection, all running costs and up to 1,500 assistant replies a month. If you ever need more, we talk first. The phone plan for your own number is between you and your phone company.</div>
@@ -903,6 +928,7 @@ const sw=document.getElementById('sw');if(sw){sw.onclick=()=>{const off=sw.class
  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){d.classList.add('go');io.disconnect()}},{threshold:.6});
  io.observe(d);
 })();
+const jb=document.getElementById('jobs');if(jb){const f=n=>'$'+n.toLocaleString('en-US');const u=()=>{const j=+jb.value,s=j*6500,n=s-10000;document.getElementById('jobsv').textContent=j;document.getElementById('rs').textContent=f(s);document.getElementById('rn').textContent=(n<0?'-':'')+f(Math.abs(n));};jb.oninput=u;u();}
 </script>
 </body>
 </html>
