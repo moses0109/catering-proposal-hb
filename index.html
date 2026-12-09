@@ -468,6 +468,42 @@ nav a.go .sm{display:none}
 .cbox li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--olive)}
 .cbox.bad li::before{background:var(--orange-dk)}
 @media (max-width:900px){.ctx{grid-template-columns:minmax(0,1fr)}}
+/* v16 motion */
+.mprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+.mo .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.mo .rv.in{opacity:1;transform:none}
+.mo .bar .bf{transform:scaleX(0);transform-origin:left center;transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.mo .bars.grow .bar .bf{transform:none}
+.mo .timeline .tl::after{background:#dfe9cf;transform:scale(.6);transition:background-color .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.mo .timeline .tl::before{transform:scaleX(0);transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mo .timeline.lit .tl::after{background:var(--olive);transform:none}
+.mo .timeline.lit .tl::before{transform:none}
+.mo .timeline .tl:nth-child(1)::after{transition-delay:150ms}.mo .timeline .tl:nth-child(1)::before{transition-delay:250ms}
+.mo .timeline .tl:nth-child(2)::after{transition-delay:700ms}.mo .timeline .tl:nth-child(2)::before{transition-delay:800ms}
+.mo .timeline .tl:nth-child(3)::after{transition-delay:1250ms}.mo .timeline .tl:nth-child(3)::before{transition-delay:1350ms}
+.mo .timeline .tl:nth-child(4)::after{transition-delay:1800ms}.mo .timeline .tl:nth-child(4)::before{transition-delay:1900ms}
+@media (max-width:860px){.mo .timeline .tl::before{transform:scaleY(0);transform-origin:center top}.mo .timeline.lit .tl::before{transform:none}}
+.opt{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.opt:hover{transform:translateY(-4px)}}
+.mo .opt.best.cue{animation:mcue .8s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes mcue{0%{transform:none}45%{transform:translateY(-8px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.mo .rv,.mo .bar .bf,.mo .timeline .tl::after,.mo .timeline .tl::before{opacity:1;transform:none;transition:none}.opt{transition:none}.mo .opt.best.cue{animation:none}}
+@media print{.mo .rv{opacity:1;transform:none}.mo .bar .bf{transform:none}.mprog{display:none}}
+/* v16 three.js domino chain (built by JS; the CSS #dom row stays as the fallback) */
+#dom.is3d{display:none}
+.dom3{margin-top:48px;max-width:760px}
+.dom3 canvas{display:block;width:100%;height:auto}
+.dom3l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.dom3l span{margin:0 4px;border-top:3px solid var(--c);padding-top:8px;text-align:center;font:700 14px/1.25 "Josefin Sans",Roboto,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.dom3p{background:none;border:0;padding:10px 0;margin-top:4px;min-height:44px;font:600 14px Roboto,system-ui,sans-serif;color:var(--orange-dk);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.dom3{margin-top:36px}.dom3l span{margin:0 2px;font-size:12px}}
+@media print{.dom3{display:none}#dom.is3d{display:flex}}
+/* guarantee + cost */
+.cta .scarce{max-width:620px;margin:14px auto 0;font-weight:600;color:var(--ink)}
+.cost-q{margin-top:30px;background:var(--paper);border-left:5px solid var(--orange-dk);border-radius:12px;padding:20px 24px}
+.cost-q h3{font-size:21px;margin-bottom:8px}
+.cost-q p{font-size:16.5px;color:var(--ink)}
+#investment .promise{margin:26px 0 6px}
 </style>
 </head>
 <body>
@@ -512,8 +548,8 @@ nav a.go .sm{display:none}
     <li>An AI assistant answers every catering message in seconds, day or night, typed or voice note, in English, Hebrew or Russian.</li>
     <li>Avremel gets each inquiry as a WhatsApp text with everything he needs to quote right away.</li>
     <li>Every inquiry lands in one simple list you can open on your phone.</li>
-    <li>Option 2 adds full catering SEO, so Holesome shows up when people search for kosher catering.</li>
-    <li>8-month minimum, starting the day the assistant answers its first customer.</li>
+    <li>Option 2 adds full catering SEO, so Holesome shows up when people search for kosher catering. It comes with a guarantee: at least 5 catering inquiries from Google in your first 6 months, or we keep working free until you get them.</li>
+    <li>The WhatsApp line is month to month, stop it any time. The SEO has a 6-month minimum, because Google takes time to move.</li>
   </ol>
 </div></div></section>
 
@@ -759,7 +795,7 @@ nav a.go .sm{display:none}
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Not included:</b> a new website or paid ads.</p>
+  <p class="notinc"><b>How far it reaches:</b> technical SEO covers your whole website, because Google judges a site as a whole. We work with whoever manages your website and change nothing without your OK. Everything we write is about catering. <b>Not included:</b> a new website or paid ads.</p>
 </div></section>
 
 <section id="monthly"><div class="wrap">
@@ -793,22 +829,23 @@ nav a.go .sm{display:none}
 <section id="worth" class="white"><div class="wrap">
   <div class="worth">
     <div>
-      <div class="big">Eight months of both costs about <span>one and a half catering jobs</span>.</div>
-      <p class="s">Avremel told us the average job is around six to seven thousand dollars. Eight months of both options is $10,000. Eight months of the WhatsApp line alone is $4,050, less than one job. Every inquiry is counted, so you see exactly what came from this.</p>
+      <div class="big">Six months of both costs about <span>one and a quarter catering jobs</span>.</div>
+      <p class="s">Avremel told us the average job is around six to seven thousand dollars. Six months of both options is $8,000. Six months of the WhatsApp line alone is $3,350, about half of one job. Every inquiry is counted, so you see exactly what came from this.</p>
     </div>
     <div class="bars">
-      <div class="bar job"><div class="bl"><b>One average catering job</b><span>$6,000 to $7,000</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar pk"><div class="bl"><b>Option 2, 8 months, all in</b><span>$10,000</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar wa"><div class="bl"><b>Option 1, 8 months, all in</b><span>$4,050</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar job"><div class="bl"><b>One average catering job</b><span>$6,000 to $7,000</span></div><div class="bt"><div class="bf" style="width:81%"></div></div></div>
+      <div class="bar pk"><div class="bl"><b>Option 2, 6 months, all in</b><span>$8,000</span></div><div class="bt"><div class="bf" style="width:100%"></div></div></div>
+      <div class="bar wa"><div class="bl"><b>Option 1, 6 months, all in</b><span>$3,350</span></div><div class="bt"><div class="bf" style="width:42%"></div></div></div>
     </div>
   </div>
+  <div class="cost-q"><h3>"Is it worth it?"</h3><p>On our calls, cost came up, and fairly. Here is the honest math. Six months of both options is $8,000. One average catering job is $6,500. The SEO is guaranteed to bring at least 5 catering inquiries from Google in that time. If Avremel books just 2 of them, that is $13,000 in catering sales, and every inquiry is in your list with where it came from, so nobody has to take our word for it.</p></div>
   <div class="roi">
-    <label for="jobs"><b>Extra catering jobs over the 8 months:</b> <output id="jobsv">3</output></label>
+    <label for="jobs"><b>Extra catering jobs over 6 months:</b> <output id="jobsv">3</output></label>
     <input type="range" id="jobs" min="0" max="12" step="1" value="3" aria-describedby="roiout">
     <div class="roiout" id="roiout">
       <div><span>Extra catering sales</span><b id="rs">$19,500</b></div>
-      <div><span>Both options, 8 months</span><b>$10,000</b></div>
-      <div class="net"><span>Left over, in sales</span><b id="rn">$9,500</b></div>
+      <div><span>Both options, 6 months</span><b>$8,000</b></div>
+      <div class="net"><span>Left over, in sales</span><b id="rn">$11,500</b></div>
     </div>
     <small>At $6,500 a job. This is sales, not profit. Move the slider to your own number.</small>
   </div>
@@ -820,7 +857,7 @@ nav a.go .sm{display:none}
   <div class="timeline">
     <div class="tl"><div class="d">Week 1</div><h3>Your number goes on WhatsApp</h3><p>We submit your catering number and WhatsApp approves it. Once approved, customers can already message it and get a greeting. Option 2: with website access in hand, the SEO setup starts the same week.</p></div>
     <div class="tl"><div class="d">Weeks 2 to 3</div><h3>The assistant learns Holesome</h3><p>From 30 minutes with Avremel: menu, event types, and what it may and may not say. Then we run our security tests and try it with your team.</p></div>
-    <div class="tl"><div class="d">About week 3</div><h3>Live</h3><p>The assistant answers its first real customer. The 8 months and the monthly fee start that day. If WhatsApp's own checks take longer, the clock waits too.</p></div>
+    <div class="tl"><div class="d">About week 3</div><h3>Live</h3><p>The assistant answers its first real customer. The monthly fee starts that day. If WhatsApp's own checks take longer, the clock waits too.</p></div>
   </div>
   <div class="need"><h3>What we need from you</h3>
     <ol>
@@ -833,7 +870,7 @@ nav a.go .sm{display:none}
 
 <section id="who" class="white"><div class="wrap"><div class="who2">
   <h2>Who we are.</h2>
-  <p>RelayOps AI builds AI systems for businesses. Moses Elirone, our founder, ran both calls with Avremel and runs this work himself, start to finish.</p>
+  <p>RelayOps AI builds AI systems for businesses. Moses Elirone, our founder, ran both calls with Avremel and leads this project.</p>
   <p>A $10 online gig can fill in a Google listing once. We do the work every month and show you a count you can check.</p>
   <p>Catering is where we start because it's what you asked for. We also build integrations, workflows, CRMs, back-office systems and infrastructure, and consult on where AI fits the rest of the business.</p>
 </div></div></section>
@@ -843,7 +880,7 @@ nav a.go .sm{display:none}
   <div class="opts">
     <div class="opt">
       <div class="on">Option 1</div><h3>WhatsApp catering line</h3>
-      <div class="price"><span class="amt">$1,250</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$350</span><span class="per">a month</span><span class="sep"></span><span class="was">8 months, all in: $4,050. Leads answered in seconds.</span></div>
+      <div class="price"><span class="amt">$1,250</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$350</span><span class="per">a month</span><span class="sep"></span><span class="was">Month to month. Stop any time. Leads answered in seconds.</span></div>
       <ul class="ticks">
         <li>Your own WhatsApp catering number, connected and tested</li>
         <li>The AI assistant: answers in seconds, any hour, typed or voice note, English, Hebrew or Russian</li>
@@ -857,7 +894,7 @@ nav a.go .sm{display:none}
     </div>
     <div class="opt best"><span class="ribbon">Full catering package</span>
       <div class="on">Option 2</div><h3>WhatsApp line + full catering SEO</h3>
-      <div class="price"><span class="amt">$2,000</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,000</span><span class="per">a month</span><span class="sep"></span><span class="was">8 months, all in: $10,000. Only $250 a month more than the SEO alone.</span></div>
+      <div class="price"><span class="amt">$2,000</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,000</span><span class="per">a month</span><span class="sep"></span><span class="was">6-month minimum on the SEO. Only $250 a month more than the SEO alone.</span></div>
       <ul class="ticks">
         <li>Everything in Option 1</li>
         <li>Full catering SEO setup: Google Business Profile, catering pages, on-page and technical SEO, listings everywhere, a review system</li>
@@ -866,10 +903,16 @@ nav a.go .sm{display:none}
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Taken separately:</b> the SEO alone is $750 setup and $750 a month. Bought separately, the two cost $10,800 over 8 months. Together, $10,000.</p>
+  <p class="notinc"><b>Taken separately:</b> the SEO alone is $750 setup and $750 a month. Over 6 months, bought separately, the two cost $8,600. Together, $8,000.</p>
+  <div class="promise">
+    <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="gt">Our guarantee on the SEO</div>
+    <p>At least 5 catering inquiries from Google in your first 6 months. If it is fewer, we keep doing the full SEO work at no monthly charge until you reach 5.</p>
+    <small>How we count: an inquiry counts when a customer messages through the WhatsApp link on your Google listing or your website's catering pages, or tells the assistant they found you on Google. Each one shows in your inquiry list with where it came from. Phone calls from Google are not counted, so the real number will be higher.</small>
+  </div>
   <div class="terms">
     <div><b>How you pay</b>Nothing starts until the deposit lands. Half the setup to start. The other half when the assistant answers its first real customer, and the monthly fee starts that day. If WhatsApp can't connect your number, your deposit comes back.</div>
-    <div><b>How long</b>8-month minimum, counted from the day the assistant is live. Month to month after that.</div>
+    <div><b>How long</b>The WhatsApp line is month to month: stop it any time. The SEO has a 6-month minimum from the day it starts, because Google takes months to move, then month to month.</div>
     <div><b>Support</b>Text Moses directly on WhatsApp. Answered the same business day. Changes to the menu or the assistant's answers made within 2 business days.</div>
     <div><b>What's covered</b>Everything above, including the WhatsApp connection and every running cost. The phone plan for your catering number is between you and your phone company.</div>
   </div>
@@ -879,6 +922,7 @@ nav a.go .sm{display:none}
   <img class="badge" src="img/logo.svg" alt="">
   <h2>15 minutes, to see if this fits.</h2>
   <p>We walk through the searches, the sample chat and the two options, and answer your questions.</p>
+  <p class="scarce">I am holding a few start times for Holesome right now, and I can keep them open for one week, until Wednesday, December 16.</p>
   <p class="btn" style="cursor:default">Reply to our email with two times that work</p>
   <p class="who" style="margin-top:10px">We call you, 15 minutes, at the time you pick.</p>
   <p class="alt">If this is not the right fit, tell us where in the business AI would help most.</p>
@@ -942,7 +986,138 @@ const sw=document.getElementById('sw');if(sw){sw.onclick=()=>{const off=sw.class
  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){d.classList.add('go');io.disconnect()}},{threshold:.6});
  io.observe(d);
 })();
-const jb=document.getElementById('jobs');if(jb){const f=n=>'$'+n.toLocaleString('en-US');const u=()=>{const j=+jb.value,s=j*6500,n=s-10000;document.getElementById('jobsv').textContent=j;document.getElementById('rs').textContent=f(s);document.getElementById('rn').textContent=(n<0?'-':'')+f(Math.abs(n));};jb.oninput=u;u();}
+const jb=document.getElementById('jobs');if(jb){const f=n=>'$'+n.toLocaleString('en-US');const u=()=>{const j=+jb.value,s=j*6500,n=s-8000;document.getElementById('jobsv').textContent=j;document.getElementById('rs').textContent=f(s);document.getElementById('rn').textContent=(n<0?'-':'')+f(Math.abs(n));};jb.oninput=u;u();}
+/* v16 motion */
+(function(){try{
+ var root=document.documentElement,nav=document.querySelector('nav');
+ /* thin scroll progress line under the nav */
+ if(nav){var pb=document.createElement('div');pb.className='mprog';pb.setAttribute('aria-hidden','true');nav.appendChild(pb);
+  var tk=false;var up=function(){tk=false;var h=document.documentElement.scrollHeight-window.innerHeight;var p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;pb.style.transform='scaleX('+p+')'};
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});window.addEventListener('resize',up);if('ResizeObserver' in window)new ResizeObserver(function(){if(!tk){tk=true;requestAnimationFrame(up)}}).observe(document.body);up()}
+ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(rm||!('IntersectionObserver' in window))return;
+ var sel='section h2,.stat,.cbox,.q,.fstep,.ibox,.opt,.tl,.nots>div,.path,.lcard,.score,.read,.shots figure,.terms>div,.short,.need,.cmp,.report,.panel';
+ var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){return !el.closest('.hero')&&!el.closest('nav')});
+ var finish=function(el){if(el.__mdone)return;el.__mdone=1;el.classList.remove('rv','in');el.style.removeProperty('--d');
+  if(el.classList.contains('best')){el.classList.add('cue');el.addEventListener('animationend',function(){el.classList.remove('cue')},{once:true})}};
+ var rio=new IntersectionObserver(function(es){
+  var ps=[],ns=[];es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,p=el.parentElement,ix=ps.indexOf(p);
+   if(ix<0){ps.push(p);ns.push(0);ix=ps.length-1}var n=ns[ix]++;
+   el.style.setProperty('--d',Math.min(n*90,450)+'ms');el.classList.add('in');rio.unobserve(el);
+   el.addEventListener('transitionend',function(ev){if(ev.target===el&&ev.propertyName==='opacity')finish(el)});
+   setTimeout(function(){finish(el)},1400)})
+ },{threshold:0,rootMargin:'0px 0px -40px 0px'});
+ root.classList.add('mo');
+ els.forEach(function(el){el.classList.add('rv');rio.observe(el)});
+ /* at the very bottom of the page, show anything still waiting */
+ var bot=function(){if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){[].slice.call(document.querySelectorAll('.rv:not(.in)')).forEach(function(el){rio.unobserve(el);el.classList.add('in');setTimeout(function(){finish(el)},1000)})}};
+ window.addEventListener('scroll',bot,{passive:true});bot();
+ /* count up the numeric hero stats */
+ var cnt=[].slice.call(document.querySelectorAll('.stats .n')).filter(function(n){return /^\$?[\d,]+$/.test(n.textContent.trim())});
+ var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+  var el=e.target,orig=el.textContent.trim(),pre=orig.charAt(0)==='$'?'$':'',end=parseInt(orig.replace(/[^\d]/g,''),10),t0=null,D=800,done=false;
+  if(!(end>0))return;el.textContent=pre+'0';
+  var f=function(ts){if(done)return;if(t0===null)t0=ts;var x=Math.min(1,(ts-t0)/D),v=1-Math.pow(1-x,3);
+   if(x<1){el.textContent=pre+Math.round(end*v).toLocaleString('en-US');requestAnimationFrame(f)}else{done=true;el.textContent=orig}};
+  setTimeout(function(){requestAnimationFrame(f)},250);setTimeout(function(){done=true;el.textContent=orig},D+900)})},{threshold:.5});
+ cnt.forEach(function(n){cio.observe(n)});
+ /* cost bars grow from zero */
+ var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;bio.unobserve(e.target);
+  [].slice.call(e.target.querySelectorAll('.bf')).forEach(function(b,j){b.style.setProperty('--d',(200+j*140)+'ms')});e.target.classList.add('grow')})},{threshold:.4});
+ [].slice.call(document.querySelectorAll('.bars')).forEach(function(b){bio.observe(b)});
+ /* timeline dots fill in order */
+ var tio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');tio.unobserve(e.target)}})},{threshold:.35});
+ [].slice.call(document.querySelectorAll('.timeline')).forEach(function(t){tio.observe(t)});
+}catch(err){try{document.documentElement.classList.remove('mo')}catch(e2){}}})();
+</script>
+<script type="module">
+/* v16 three.js domino chain. Loads three.js only when the row is near view. Any failure leaves the CSS #dom row in place. */
+(function(){
+ var dom=document.getElementById('dom');if(!dom)return;
+ try{
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!('IntersectionObserver' in window)||!('ResizeObserver' in window))return;
+  var tc=document.createElement('canvas');if(!(tc.getContext('webgl2')||tc.getContext('webgl')))return;
+ }catch(e){return}
+ var tiles=[].slice.call(dom.querySelectorAll('.tile')).map(function(t){return {label:t.textContent.trim(),color:getComputedStyle(t).backgroundColor}});
+ if(tiles.length<2)return;
+ var lio=new IntersectionObserver(function(es){if(!es.some(function(e){return e.isIntersecting}))return;lio.disconnect();
+  import('./js/three.module.min.js').then(build).catch(function(){})},{rootMargin:'500px 0px'});
+ lio.observe(dom);
+
+ function build(THREE){
+  var wrap=null,renderer=null;
+  var fallback=function(){try{if(wrap&&wrap.parentNode)wrap.parentNode.removeChild(wrap);dom.classList.remove('is3d');dom.classList.add('go');if(renderer)renderer.dispose()}catch(e){}};
+  try{
+   var N=tiles.length,T=0.28,H=1.3,W=0.78,S=0.86,PL=(N-1)*S+1.0,x0=-(N-1)*S/2;
+   wrap=document.createElement('div');wrap.className='dom3';
+   var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+   var labs=document.createElement('div');labs.className='dom3l';
+   tiles.forEach(function(t){var s=document.createElement('span');s.textContent=t.label;s.style.setProperty('--c',t.color);labs.appendChild(s)});
+   var btn=document.createElement('button');btn.type='button';btn.className='dom3p';btn.textContent='Play again';
+   wrap.appendChild(cv);wrap.appendChild(labs);wrap.appendChild(btn);
+
+   renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+   renderer.setClearColor(0x000000,0);
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+   var scene=new THREE.Scene();
+   scene.add(new THREE.HemisphereLight(0xffffff,0xd8d2c4,2.1));
+   var key=new THREE.DirectionalLight(0xffffff,1.3);key.position.set(-4,7,6);scene.add(key);
+   var geo=new THREE.BoxGeometry(T,H,W);
+   var groups=tiles.map(function(t,i){var g=new THREE.Group();g.position.set(x0+i*S+T/2,0,0);
+    var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:new THREE.Color(t.color)}));m.position.set(-T/2,H/2,0);g.add(m);scene.add(g);return g});
+   var plank=new THREE.Mesh(new THREE.BoxGeometry(PL,0.05,W+0.44),new THREE.MeshLambertMaterial({color:new THREE.Color('#e7e1d4')}));
+   plank.position.set(0,-0.026,0);scene.add(plank);
+
+   /* gentle three-quarter view; orthographic so each domino lines up over its label */
+   var cam=new THREE.OrthographicCamera(-1,1,1,-1,0.1,100),yaw=0.52,pitch=0.3,dist=20,ty=H*0.45;
+   cam.position.set(-Math.sin(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+   cam.lookAt(0,ty,0);cam.updateMatrixWorld();
+   var view=function(x,y,z){return new THREE.Vector3(x,y,z).applyMatrix4(cam.matrixWorldInverse)};
+   var xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,fit=function(x,y,z){var v=view(x,y,z);xmin=Math.min(xmin,v.x);xmax=Math.max(xmax,v.x);ymin=Math.min(ymin,v.y);ymax=Math.max(ymax,v.y)};
+   for(var i=0;i<N;i++){var gx=x0+i*S+T/2;[-T,0].forEach(function(dx){[0,H].forEach(function(dy){[-W/2,W/2].forEach(function(dz){fit(gx+dx,dy,dz)})})})}
+   [-1,1].forEach(function(sx){[-1,1].forEach(function(sz){[0,-0.05].forEach(function(sy){fit(sx*PL/2,sy,sz*(W+0.44)/2)})})});
+   var px=(xmax-xmin)*0.02,py=(ymax-ymin)*0.04;
+   cam.left=xmin-px;cam.right=xmax+px;cam.top=ymax+py;cam.bottom=ymin-py;cam.updateProjectionMatrix();
+   var fw=cam.right-cam.left,aspect=fw/(cam.top-cam.bottom);cv.style.aspectRatio=String(aspect);
+   /* line each label up under its domino */
+   var f0=(view(x0,0,0).x-cam.left)/fw,f4=(view(x0+(N-1)*S,0,0).x-cam.left)/fw,cw=(f4-f0)/(N-1);
+   labs.style.paddingLeft=Math.max(0,(f0-cw/2)*100).toFixed(2)+'%';labs.style.paddingRight=Math.max(0,(1-f4-cw/2)*100).toFixed(2)+'%';
+
+   /* scripted chain: free tip until the top edge meets the next domino, then lean on it */
+   var th=new Float64Array(N),om=new Float64Array(N),st=new Uint8Array(N),L=N-1;
+   var P=function(k){return x0+k*S+T/2};
+   var gap=function(k,ti,tj){var cx=P(k)+H*Math.sin(ti),cy=H*Math.cos(ti),qx=P(k+1)-T*Math.cos(tj),qy=T*Math.sin(tj);return (cx-qx)*(-Math.cos(tj))+(cy-qy)*Math.sin(tj)};
+   var contact=function(k,tj){if(gap(k,Math.PI/2,tj)>0)return Math.PI/2;var lo=0,hi=Math.PI/2;for(var n=0;n<24;n++){var m=(lo+hi)/2;if(gap(k,m,tj)>0)lo=m;else hi=m}return lo};
+   var step=function(dt){
+    if(st[L]){om[L]+=(-170*th[L]-10*om[L])*dt;th[L]+=om[L]*dt}
+    for(var k=L-1;k>=0;k--){
+     if(st[k]===1){om[k]+=34*Math.sin(th[k]+0.1)*dt;th[k]+=om[k]*dt;var c=contact(k,th[k+1]);
+      if(th[k]>=c){th[k]=c;st[k]=2;if(!st[k+1]){st[k+1]=1;om[k+1]=Math.max(om[k]*(k+1===L?0.5:0.7),1.4)}}}
+     else if(st[k]===2){th[k]=contact(k,th[k+1])}
+    }};
+   var done=function(){for(var k=0;k<L;k++)if(st[k]!==2)return false;return st[L]&&Math.abs(om[L])<0.01&&Math.abs(th[L])<0.002};
+   var apply=function(){for(var k=0;k<N;k++)groups[k].rotation.z=-th[k]};
+   var running=false,visible=false,played=false,last=0,raf=0,wait=0;
+   var draw=function(){apply();renderer.render(scene,cam)};
+   var frame=function(t){raf=0;var dt=last?Math.min(0.05,(t-last)/1000):0;last=t;
+    if(running){if(wait>0){wait-=dt}else{var n=Math.max(1,Math.ceil(dt*240));for(var k=0;k<n;k++)step(dt/n);if(done()){running=false;th[L]=0}}}
+    draw();if(running&&visible)raf=requestAnimationFrame(frame);else last=0};
+   var kick=function(){if(!raf&&visible)raf=requestAnimationFrame(frame)};
+   var play=function(){th.fill(0);om.fill(0);st.fill(0);st[0]=1;om[0]=1.2;wait=0.25;running=true;played=true;last=0;kick()};
+   var size=function(){var w=wrap.clientWidth;if(!w)return;renderer.setSize(w,Math.round(w/aspect),false);draw()};
+
+   dom.parentNode.insertBefore(wrap,dom);
+   size();
+   dom.classList.add('is3d');
+   new ResizeObserver(size).observe(wrap);
+   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();running=false;fallback()});
+   btn.addEventListener('click',play);
+   new IntersectionObserver(function(es){var e=es[es.length-1];visible=e.isIntersecting;
+    if(visible&&!played&&e.intersectionRatio>=0.5)play();else if(visible)kick()},{threshold:[0,0.5]}).observe(wrap);
+  }catch(err){fallback()}
+ }
+})();
 </script>
 </body>
 </html>
