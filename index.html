@@ -457,6 +457,17 @@ nav a.go .sm{display:none}
 .cmp small{display:block;margin-top:12px;font-size:13.5px;color:var(--muted)}
 #panel .lead,#safe h2{max-width:860px}
 @media (max-width:560px){.irow summary{grid-template-columns:minmax(0,1fr)}.irow summary .s{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}.idet{grid-template-columns:minmax(0,1fr)}.idet dt{margin-top:4px}}
+/* v14 */
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.cbox{background:var(--paper);border-radius:16px;padding:22px 22px 18px;border-top:4px solid var(--olive)}
+.cbox.bad{border-top-color:var(--orange-dk)}
+.cbox .ck{display:block;font:700 12.5px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.cbox.bad .ck{color:var(--orange-dk)}
+.cbox ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cbox li{font-size:15.5px;line-height:1.45;color:var(--ink);padding-left:16px;position:relative}
+.cbox li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--olive)}
+.cbox.bad li::before{background:var(--orange-dk)}
+@media (max-width:900px){.ctx{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -465,7 +476,7 @@ nav a.go .sm{display:none}
   <img src="img/logo.svg" alt="Holesome Bagels">
   <span class="brand">RelayOps AI<i>x</i><span class="x2">Holesome</span></span>
   <div class="links">
-    <a href="#heard">What we heard</a>
+    <a href="#today">Where you stand</a>
     <a href="#found">On Google</a>
     <a href="#line">WhatsApp</a>
     <a href="#seo">The SEO</a>
@@ -478,7 +489,7 @@ nav a.go .sm{display:none}
   <div>
     <div class="cobrand"><img src="img/logo.svg" alt=""><span>RelayOps AI <i>x</i> Holesome</span></div>
     <h1>Catering customers want to WhatsApp you. <span>Now someone always answers.</span></h1>
-    <p>Avremel told us customers want to send a WhatsApp about catering, and nobody is there to answer it. Here is how we fix that, and how Holesome starts showing up when people search for kosher catering.</p>
+    <p>Menachem, we spoke with Avremel twice this fall about growing Holesome's catering. This page puts everything from those calls in one place: where catering stands today, what is holding it back, and a plan to grow it.</p>
     <p class="for">Prepared for Menachem and Avremel · December 2026</p>
     <a class="btn" href="#book">Set up a 15 minute call</a><a class="btn ghost" href="#short">Start reading</a>
     <p class="note"><b>A quick note on timing.</b> This should have reached you sooner. That is our miss, and we are sorry.</p>
@@ -506,9 +517,37 @@ nav a.go .sm{display:none}
   </ol>
 </div></div></section>
 
-<section id="heard" class="white"><div class="wrap">
+<section id="today" class="white"><div class="wrap">
+  <h2>Where Holesome's catering <span>stands today.</span></h2>
+  <p class="lead">What we learned on our calls with Avremel on October 21 and October 29, and from our own check of Google on December 8.</p>
+  <div class="ctx">
+    <div class="cbox"><span class="ck">The business</span>
+      <ul>
+        <li>The best-known bagel shop in Crown Heights: 957 Google reviews and #1 on the map for "bagels crown heights".</li>
+        <li>A catering department with three services: Prepped &amp; Delivered, Set &amp; Satisfied, and Planned &amp; Orchestrated.</li>
+        <li>Catering jobs run from about $3,000 to $15,000, around $6,000 to $7,000 on average.</li>
+        <li>With the commissary, there is room for a lot more catering work. Avremel: "We can comfortably double both."</li>
+      </ul></div>
+    <div class="cbox"><span class="ck">The goal</span>
+      <ul>
+        <li>Get the catering department known. In Avremel's words, "our dream is to get the catering department a lot more known".</li>
+        <li>Fill the commissary's extra capacity with more catering jobs.</li>
+        <li>Give customers the way they want to reach you: WhatsApp.</li>
+        <li>Take work off Avremel, who handles catering inquiries himself today.</li>
+      </ul></div>
+    <div class="cbox bad"><span class="ck">What is holding it back</span>
+      <ul>
+        <li><b>No WhatsApp.</b> Customers ask to WhatsApp about catering, and there is no line. Your main number has a phone menu, so WhatsApp could not verify it, and the phone company's fix meant a week without phones.</li>
+        <li><b>Invisible for catering on Google.</b> Search "kosher catering crown heights" and Holesome does not appear. Google sees a bagel shop, not a caterer.</li>
+        <li><b>Everything waits on one person.</b> When Avremel is busy or the shop is closed, a catering inquiry waits.</li>
+        <li><b>No count.</b> Nobody can say where catering inquiries come from, or what any marketing brings in.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="heard"><div class="wrap">
   <h2>In Avremel's own words.</h2>
-  <p class="lead">From our two calls. Everything on this page is built around these.</p>
+  <p class="lead">Avremel runs catering, so we built this around what he told us. His words, from our two calls.</p>
   <div class="quotes">
     <div class="q wide"><span class="topic">What customers want</span><blockquote>"Where customers want to shoot a WhatsApp ... We just don't have that right now."</blockquote><cite>Avremel, October 21</cite></div>
     <div class="q"><span class="topic">What he asked for</span><blockquote>"I just want to implement having a WhatsApp number. If that means AI, then cool. That will take work away from me."</blockquote><cite>Avremel, October 21</cite></div>
@@ -518,7 +557,7 @@ nav a.go .sm{display:none}
   </div>
 </div></section>
 
-<section id="found"><div class="wrap">
+<section id="found" class="white"><div class="wrap">
   <h2>Search for kosher catering in Crown Heights, <span>and Holesome isn't there.</span></h2>
   <p class="lead">People find you for bagels in seconds. When they search for catering, Google sends them to someone else.</p>
   <div class="foundgrid">
@@ -542,7 +581,7 @@ nav a.go .sm{display:none}
   <p class="sf2">Real Google screenshots, December 8, 2026, searched from Crown Heights.</p>
 </div></section>
 
-<section id="plan" class="white"><div class="wrap">
+<section id="plan"><div class="wrap">
   <h2>Get found. <span>Answer every message.</span> Hand Avremel a ready inquiry.</h2>
   <p class="lead">Google brings the catering customer to your WhatsApp. The assistant makes sure nobody waits.</p>
   <div class="flow">
@@ -679,7 +718,7 @@ nav a.go .sm{display:none}
 
 <section id="seo" class="white"><div class="wrap">
   <span class="eyebrow">Option 2</span>
-  <h2>Full catering SEO, every month. <span>Here is what's inside.</span></h2>
+  <h2>Full catering SEO, every month. <span>Everything it includes.</span></h2>
   <div class="explain"><b>SEO, in plain words</b><p>SEO means showing up on Google when someone searches for what you sell. Today Google knows Holesome as a bagel shop. The work teaches Google that Holesome caters, on your Google listing, on your website and across the web, and keeps it up every month. All of it is aimed at catering searches like "kosher catering crown heights", "bris catering brooklyn" and "office breakfast catering".</p></div>
   <div class="listing">
     <div class="lcard before"><div class="lh">Your Google listing today</div><div class="lb">
@@ -700,24 +739,27 @@ nav a.go .sm{display:none}
   <div class="incl">
     <div class="ibox"><h3>Setup</h3><div class="when">Once, at the start</div>
       <ul class="ticks">
-        <li>Your Google listing set up for catering<small>Categories, your three services, catering photos and the WhatsApp link.</small></li>
-        <li>Catering pages on your website<small>One for each service, written by us for catering searches.</small></li>
-        <li>The behind-the-scenes fixes that help Google read those pages<small>Page titles, descriptions and the code Google reads.</small></li>
-        <li>The same name, address and hours on Apple Maps, Bing, Yelp and Facebook</li>
+        <li>Google Business Profile built for catering<small>Catering categories, your three services, a catering description, real catering photos, common questions answered, and the WhatsApp link.</small></li>
+        <li>Catering pages on your website<small>One for each service, written for the searches people make.</small></li>
+        <li>On-page and technical SEO<small>Page titles, descriptions, headings, the code Google reads to understand a caterer, a site map, and Google Search Console so we see what people search to find you.</small></li>
+        <li>Listings everywhere else<small>The same name, address, number and hours on Apple Maps, Bing, Yelp, Facebook and the directories Google checks.</small></li>
+        <li>A review system<small>A simple way to ask every catering customer for a Google review after their event.</small></li>
         <li>A starting-line check of every catering search we track</li>
       </ul>
     </div>
     <div class="ibox"><h3>Every month</h3><div class="when">For as long as you keep it</div>
       <ul class="ticks">
-        <li>2 catering blog posts on your website<small>Like "What to order for a bris breakfast for 80". Each one is written for a search people actually make.</small></li>
-        <li>4 catering posts on your Google listing</li>
-        <li>New catering photos, holiday hours and menu kept up to date</li>
-        <li>A ranking check on the same catering searches</li>
-        <li>A one-page report for Menachem by email, no login needed</li>
+        <li>2 catering blog posts<small>Like "What to order for a bris breakfast for 80". Each one aimed at a search people actually make.</small></li>
+        <li>4 catering posts on your Google listing, with new photos</li>
+        <li>A reply to every Google review<small>Good ones go up after your quick OK. Bad ones wait for your answer.</small></li>
+        <li>A review request to every catering customer after their event</li>
+        <li>Links from other local sites<small>Venues, shuls, event planners and local guides that mention and link to your catering. Google trusts a business more when others point to it.</small></li>
+        <li>Listing and website kept right<small>Holiday hours, menu, services, and fixes when Google flags a problem.</small></li>
+        <li>A ranking check on the same catering searches, and the one-page report for Menachem</li>
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Not included:</b> a new website, paid ads, or replying to reviews.</p>
+  <p class="notinc"><b>Not included:</b> a new website or paid ads.</p>
 </div></section>
 
 <section id="monthly"><div class="wrap">
@@ -790,7 +832,7 @@ nav a.go .sm{display:none}
 
 <section id="who" class="white"><div class="wrap"><div class="who2">
   <h2>Who we are.</h2>
-  <p>RelayOps AI builds AI systems for businesses. You work with the founder directly, start to finish.</p>
+  <p>RelayOps AI builds AI systems for businesses. Moses Elirone, our founder, ran both calls with Avremel and runs this work himself, start to finish.</p>
   <p>A $10 online gig can fill in a Google listing once. We do the work every month and show you a count you can check.</p>
   <p>Catering is where we start because it's what you asked for. We also build integrations, workflows, CRMs, back-office systems and infrastructure, and consult on where AI fits the rest of the business.</p>
 </div></div></section>
@@ -817,9 +859,9 @@ nav a.go .sm{display:none}
       <div class="price"><span class="amt">$2,000</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,000</span><span class="per">a month</span><span class="sep"></span><span class="was">8 months, all in: $10,000. Only $250 a month more than the SEO alone.</span></div>
       <ul class="ticks">
         <li>Everything in Option 1</li>
-        <li>Catering SEO setup: Google listing, catering pages on your website, Apple Maps, Bing, Yelp and Facebook</li>
-        <li>Full catering SEO every month: 2 blog posts, 4 Google posts, listing kept up, ranking checks</li>
-        <li>The one-page report for Menachem</li>
+        <li>Full catering SEO setup: Google Business Profile, catering pages, on-page and technical SEO, listings everywhere, a review system</li>
+        <li>Full catering SEO every month: 2 blog posts, 4 Google posts, every review answered, review requests, local links, rankings tracked</li>
+        <li>The one-page report for Menachem: inquiries, where they came from, and where you rank</li>
       </ul>
     </div>
   </div>
