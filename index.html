@@ -188,6 +188,7 @@ nav a.go{background:var(--orange-dk);color:#fff;padding:10px 18px;border-radius:
 .cta h2{margin-left:auto;margin-right:auto}
 .cta p{max-width:620px;margin:0 auto;font-size:18px;color:var(--muted)}
 .cta .btn{font-size:17.5px;padding:17px 34px}
+.cta p.btn{color:#fff;margin-top:26px;max-width:none;display:inline-block}
 .cta .alt{margin-top:22px;font-size:16.5px;color:var(--ink)}
 .cta .who{margin-top:34px;font-size:15px;color:var(--muted)}
 footer{padding:24px 0;font-size:13.5px;color:var(--muted);text-align:center;background:#fff}
@@ -208,7 +209,7 @@ footer{padding:24px 0;font-size:13.5px;color:var(--muted);text-align:center;back
   .hero .grid,.foundgrid,.demo{grid-template-columns:minmax(0,1fr)}
   .hero .grid{gap:30px}
   .hero p{font-size:17px}
-  .btn.ghost{margin-left:0}
+  .btn.ghost{margin-left:0;margin-top:12px}
   .quotes,.idea,.nots,.invest{grid-template-columns:minmax(0,1fr)}
   .q.wide,.q.full{grid-column:auto}
   .q blockquote{font-size:17px}
@@ -265,7 +266,7 @@ nav a.go .sm{display:none}
 .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
 .legend .l1::before{background:#1a56c4}.legend .l2::before{background:#008069}.legend .l3::before{background:var(--orange-dk)}
-.listing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:34px}
+.listing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:start}
 .lcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .lcard .lh{padding:14px 20px;font:700 13px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .lcard.before .lh{background:#f6f4ef;color:var(--muted)}
@@ -309,9 +310,9 @@ nav a.go .sm{display:none}
 .bar .bl b{font-weight:600}
 .bar .bt{height:22px;border-radius:11px;background:#efece5;overflow:hidden}
 .bar .bf{height:100%;border-radius:11px}
-.bar.job .bf{background:linear-gradient(90deg,var(--green),var(--olive));width:39%}
+.bar.job .bf{background:linear-gradient(90deg,var(--green),var(--olive));width:44%}
 .bar.pk .bf{background:var(--orange-dk);width:100%}
-.bar.wa .bf{background:#008069;width:34.5%}
+.bar.wa .bf{background:#008069;width:36%}
 .big{font:700 clamp(30px,4vw,42px)/1.12 "Josefin Sans";color:var(--ink);padding-top:4px}
 .big span{color:var(--orange-dk)}
 .worth p.s{font-size:16px;color:var(--muted);margin-top:12px}
@@ -339,7 +340,7 @@ nav a.go .sm{display:none}
 .guar .gt{font:700 13px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--good)}
 .guar p{font-size:16px;color:var(--ink);margin-top:6px;font-weight:500}
 .guar small{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.5}
-.terms{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.terms{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .terms div{background:var(--paper);border-radius:14px;padding:16px 18px;font-size:14.5px;color:var(--muted)}
 .terms b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 @media (max-width:1060px){
@@ -520,7 +521,7 @@ nav a.go .sm{display:none}
       <div class="lrow"><span>Catering services listed</span><span class="y">Prepped &amp; Delivered · Set &amp; Satisfied · Planned &amp; Orchestrated</span></div>
       <div class="lrow"><span>Catering photos</span><span class="y">Your real spreads</span></div>
       <div class="lrow"><span>Message link</span><span class="y">Opens your catering line, where Google allows it</span></div>
-      <span class="wabtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg>Chat about catering</span>
+      <span class="wabtn" title="Shown only if Google allows it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg>WhatsApp us about catering, if Google shows it</span>
     </div></div>
   </div>
   <p class="lnote">A plain layout of the changes, not a screenshot. Every category and word is confirmed with you before it goes up.</p>
@@ -544,7 +545,7 @@ nav a.go .sm{display:none}
     <div>
       <div class="steps">
         <div class="step"><b>1</b><div><h3>A customer taps "WhatsApp us"</h3><p>On your Google listing, Instagram or website. Each place gets its own link, so most inquiries show where they came from. The rest are counted as "unknown".</p></div></div>
-        <div class="step"><b>2</b><div><h3>Your team answers when they can</h3><p>In WhatsApp, like any chat. The moment someone on your team sends a message, the assistant stops in that chat. If it was about to answer, that answer is not sent.</p></div></div>
+        <div class="step"><b>2</b><div><h3>Your team answers when they can</h3><p>In WhatsApp, like any chat. As soon as someone on your team replies in a chat, the assistant steps back from that chat and stays out until you turn it back on.</p></div></div>
         <div class="step"><b>3</b><div><h3>When nobody can, the assistant answers</h3><p>Closed days, after hours, a busy rush. It says it is an automated assistant, asks the date, headcount, address, style and dietary needs. It never gives a price, and kosher or allergy questions go to a person.</p></div></div>
         <div class="step"><b>4</b><div><h3>Avremel gets a ready inquiry</h3><p>Everything in one short summary, plus the full chat in WhatsApp. He quotes and books, like today.</p></div></div>
       </div>
@@ -589,7 +590,7 @@ nav a.go .sm{display:none}
     <div class="pnote">Sample layout with made-up numbers. Tap the switch to see it turn off.</div>
   </div>
   <div class="pts">
-    <div><h3>Take over by replying</h3><p>Answer any chat in WhatsApp as usual. The assistant stops in that chat the moment your message goes out, and stays out until you turn it back on.</p></div>
+    <div><h3>Take over by replying</h3><p>Answer any chat in WhatsApp as usual. As soon as your reply goes out, the assistant steps back from that chat until you turn it back on. If you both reply within the same few seconds, the customer may see one message from each.</p></div>
     <div><h3>Pause everything, or one chat</h3><p>One switch for the whole line, for a holiday or a busy week. Or pause a single chat you want to handle yourself.</p></div>
     <div><h3>Every inquiry in one list</h3><p>Date, headcount, where it came from and where it stands. The same numbers go into Menachem's monthly page.</p></div>
   </div>
@@ -714,12 +715,12 @@ nav a.go .sm{display:none}
   <div class="worth">
     <div>
       <div class="big">One average catering job is more than <span>the WhatsApp line's whole first year</span>.</div>
-      <p class="s">Avremel told us the average catering job is around six and seven thousand dollars in sales. Option 1 is about $5,700 in year one, all in. Option 2 is about $16,600, roughly three average jobs. Every inquiry on the catering line is counted, so after 90 days you can see what came from this.</p>
+      <p class="s">Avremel told us the average catering job is around six and seven thousand dollars in sales. Option 1 is about $5,300 in year one, all in. Option 2 is about $14,800, a little over two average jobs. Year one counts the monthly fee from day 45. Every inquiry on the catering line is counted, so each monthly page shows what came from this.</p>
     </div>
     <div class="bars">
       <div class="bar job"><div class="bl"><b>One average catering job</b><span>$6,000 to $7,000</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar pk"><div class="bl"><b>Option 2, year one, all in</b><span>about $16,600</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar wa"><div class="bl"><b>Option 1, year one, all in</b><span>about $5,700</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar pk"><div class="bl"><b>Option 2, year one, all in</b><span>about $14,800</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar wa"><div class="bl"><b>Option 1, year one, all in</b><span>about $5,300</span></div><div class="bt"><div class="bf"></div></div></div>
     </div>
   </div>
 </div></section>
@@ -761,7 +762,7 @@ nav a.go .sm{display:none}
     </div>
     <div class="opt best"><span class="ribbon">Full catering package</span>
       <div class="on">Option 2</div><h3>WhatsApp line + Google catering work</h3>
-      <div class="price"><span class="amt">$1,500</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,200</span><span class="per">a month to us</span><span class="sep"></span><span class="was">The $1,000 Google setup is included at no charge. Plus about $57 a month for the WhatsApp connection, on your card.</span></div>
+      <div class="price"><span class="amt">$1,500</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,200</span><span class="per">a month to us</span><span class="sep"></span><span class="was">The $1,000 Google setup is included at no charge. Plus about $57 a month for the WhatsApp connection, on your card. About $1,257 a month all in.</span></div>
       <ul class="ticks">
         <li>Everything in Option 1</li>
         <li>The full Google catering setup</li>
@@ -774,13 +775,13 @@ nav a.go .sm{display:none}
   </div>
   <div class="promise"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
     <div class="gt">Our promise, on both options</div>
-    <p>Every catering message gets a first answer within 5 minutes, any hour, while the assistant is on. If one waits longer, you don't pay that month's fee.</p>
-    <small>Every message time is logged in your control panel, so you can check it yourself. Times you have paused the assistant, and outages of WhatsApp itself, don't count.</small>
+    <p>Every new catering chat gets a first answer within 10 minutes, any hour, while the assistant is on. If more than 3 in a month wait longer, you don't pay that month's fee.</p>
+    <small>Every message time is logged in your control panel, so you can check it yourself. Chats your team has taken over, times you have paused the assistant, and outages of WhatsApp itself don't count.</small>
   </div>
   <div class="terms">
     <div><b>How you pay</b>Half the setup to start, half when it's live.</div>
     <div><b>How long</b>The monthly fee starts when it's live. Month to month after the first 3 months.</div>
-    <div><b>The WhatsApp connection</b>Runs through a Meta partner: 49 euros a month, about $57 at the current rate, on your card and in your name, so the line stays yours. WhatsApp's own message fees should be close to $0 at your volume.</div>
+    <div><b>The WhatsApp connection</b>Runs through a Meta partner: 49 euros a month (about $57; the dollar amount moves with the exchange rate), on your card and in your name, so the line stays yours. WhatsApp's own fees should be close to $0 for answering inquiries. Follow-up messages we start ourselves cost a few cents each.</div>
   </div>
 </div></section>
 
@@ -840,7 +841,7 @@ function step(){
 function reset(){clearTimeout(timer);chat.innerHTML='';i=0;running=false;handoff.classList.remove('on');playBtn.innerHTML='&#9654; Play conversation'}
 playBtn.onclick=()=>{if(running)return;if(i>=S.length){reset();S.slice(0,3).forEach(add);i=3}running=true;step()};
 document.getElementById('reset').onclick=()=>{reset();S.slice(0,3).forEach(add);i=3};
-S.slice(0,3).forEach(add);i=3;
+S.slice(0,3).forEach(add);i=3;chat.scrollTop=0;
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!running&&i<S.length){running=true;step();io.disconnect()}},{threshold:.55});io.observe(document.querySelector('.phone'))}
 const sw=document.getElementById('sw');if(sw){sw.onclick=()=>{const off=sw.classList.toggle('off');sw.setAttribute('aria-pressed',String(!off));sw.querySelector('span').textContent=off?'Assistant paused':'Assistant on'}}
 </script>
