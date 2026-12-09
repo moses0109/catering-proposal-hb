@@ -439,6 +439,24 @@ nav a.go .sm{display:none}
 .domcap{font-size:14px;color:var(--muted);margin-top:12px}
 @media (prefers-reduced-motion:reduce){.dom .tile{transition:none}}
 @media (max-width:860px){.facts{grid-template-columns:minmax(0,1fr)}.dom{gap:6px}.dom .tile{height:84px;font-size:12.5px;padding:7px}}
+/* v13 */
+.ilist{margin-top:14px;border-top:1px solid var(--line)}
+.irow{border-bottom:1px solid var(--line)}
+.irow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 4px;align-items:center}
+.irow summary::-webkit-details-marker{display:none}
+.irow summary .t{font-weight:600;color:var(--ink)}
+.irow summary .m{grid-column:1;font-size:13.5px;color:var(--muted)}
+.irow summary .s{grid-column:2;grid-row:1 / span 2}
+.irow summary .t::after{content:" +";color:var(--orange-dk);font-weight:700}
+.irow[open] summary .t::after{content:" \2212"}
+.idet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:14.5px;margin:0 4px 14px;padding:12px 14px;background:var(--paper);border-radius:10px}
+.idet dt{color:var(--muted)}.idet dd{font-weight:500}
+.idet a,.idet .ilink{color:var(--orange-dk);font-weight:600;margin-left:8px;white-space:nowrap}
+.cmp{margin-top:30px;background:var(--paper);border-radius:18px;padding:22px 24px}
+.cmp h3{font-size:19px;margin-bottom:14px}
+.cmp small{display:block;margin-top:12px;font-size:13.5px;color:var(--muted)}
+#panel .lead,#safe h2{max-width:860px}
+@media (max-width:560px){.irow summary{grid-template-columns:minmax(0,1fr)}.irow summary .s{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}.idet{grid-template-columns:minmax(0,1fr)}.idet dt{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -448,10 +466,9 @@ nav a.go .sm{display:none}
   <span class="brand">RelayOps AI<i>x</i><span class="x2">Holesome</span></span>
   <div class="links">
     <a href="#heard">What we heard</a>
-    <a href="#found">What we found</a>
-    <a href="#plan">The plan</a>
-    <a href="#line">Your catering line</a>
-    <a href="#included">What's included</a>
+    <a href="#found">On Google</a>
+    <a href="#line">WhatsApp</a>
+    <a href="#seo">The SEO</a>
     <a href="#investment">The investment</a>
   </div>
   <a class="go" href="#book"><span class="lg">Set up a 15 min call</span><span class="sm">Set up a call</span></a>
@@ -460,10 +477,10 @@ nav a.go .sm{display:none}
 <header class="hero"><div class="wrap"><div class="grid">
   <div>
     <div class="cobrand"><img src="img/logo.svg" alt=""><span>RelayOps AI <i>x</i> Holesome</span></div>
-    <h1>Get found for catering, and <span>answer every inquiry</span>.</h1>
-    <p>A short read on the catering side of Holesome: what we heard, what Google shows today, and a plan with two options. It takes about five minutes.</p>
+    <h1>Catering customers want to WhatsApp you. <span>Now someone always answers.</span></h1>
+    <p>Avremel told us customers want to send a WhatsApp about catering, and nobody is there to answer it. Here is how we fix that, and how Holesome starts showing up when people search for kosher catering.</p>
     <p class="for">Prepared for Menachem and Avremel · December 2026</p>
-    <a class="btn" href="#book">Set up a 15 minute call</a><a class="btn ghost" href="#heard">Start reading</a>
+    <a class="btn" href="#book">Set up a 15 minute call</a><a class="btn ghost" href="#short">Start reading</a>
     <p class="note"><b>A quick note on timing.</b> This should have reached you sooner. That is our miss, and we are sorry.</p>
   </div>
   <figure><img src="img/Slide-10.jpg" alt="A Holesome catering table with bagels, croissants, salads and spreads"></figure>
@@ -471,108 +488,94 @@ nav a.go .sm{display:none}
 
 <section style="padding:0 0 10px"><div class="wrap">
   <div class="stats">
-    <div class="stat"><div class="n">957</div><div class="t">Google reviews. The three places Google shows for "kosher catering crown heights" have 455 combined.</div></div>
-    <div class="stat"><div class="n">#1</div><div class="t">On the map for "bagels crown heights".</div></div>
-    <div class="stat"><div class="n bad">Not shown</div><div class="t">For "kosher catering crown heights". Checked December 8, 2026.</div></div>
+    <div class="stat"><div class="n bad">Not shown</div><div class="t">When someone searches "kosher catering crown heights".</div></div>
+    <div class="stat"><div class="n">957</div><div class="t">Your Google reviews. The three caterers Google shows instead have 455 between them.</div></div>
+    <div class="stat"><div class="n">$6,500</div><div class="t">Your average catering job. One extra job a month pays for everything here.</div></div>
   </div>
 </div></section>
 
-<section style="padding:26px 0 0"><div class="wrap"><div class="short">
+<section id="short" style="padding:26px 0 0"><div class="wrap"><div class="short">
   <b>The short version</b>
   <ol>
-    <li>Google shows Holesome for bagels, not for kosher catering. We fix the listing so it can show.</li>
-    <li>A WhatsApp catering line, so every catering message gets an answer, even at 9:47 on a Tuesday night.</li>
-    <li>Avremel gets a ready inquiry, then quotes and books like today.</li>
-    <li>A simple control panel: see every day's messages and inquiries, and pause the assistant with one switch.</li>
-    <li>Two options: the WhatsApp line alone, or the line plus the Google work. Both have an 8-month minimum that starts only when the assistant is live and answering.</li>
+    <li>A WhatsApp catering line on its own number. Your main number never moves and your phones are never off.</li>
+    <li>An AI assistant answers every catering message in seconds, day or night, typed or voice note, in English, Hebrew or Russian.</li>
+    <li>Avremel gets each inquiry as a WhatsApp text with everything he needs to quote right away.</li>
+    <li>Every inquiry lands in one simple list you can open on your phone.</li>
+    <li>Option 2 adds full catering SEO, so Holesome shows up when people search for kosher catering.</li>
+    <li>8-month minimum, starting the day the assistant answers its first customer.</li>
   </ol>
 </div></div></section>
+
 <section id="heard" class="white"><div class="wrap">
   <h2>In Avremel's own words.</h2>
-  <p class="lead">Avremel runs catering. These are his words from our two calls, so you hear it from the person closest to the orders.</p>
+  <p class="lead">From our two calls. Everything on this page is built around these.</p>
   <div class="quotes">
-    <div class="q wide"><span class="topic">What customers want</span><blockquote>"Where customers want to shoot a WhatsApp ... We just don't have that right now."</blockquote><cite>Avremel, October 21 call</cite></div>
-    <div class="q"><span class="topic">What he asked for</span><blockquote>"I just want to implement having a WhatsApp number. If that means AI, then cool. That will take work away from me."</blockquote><cite>Avremel, October 21 call</cite></div>
-    <div class="q"><span class="topic">The goal</span><blockquote>"our dream is to get the catering department a lot more known"</blockquote><cite>Avremel, October 21 call</cite></div>
-    <div class="q wide"><span class="topic">One job</span><blockquote>"the average catering job is around six and seven" <span style="color:var(--muted);font-weight:400">(thousand dollars)</span></blockquote><cite>On our October 29 call</cite></div>
+    <div class="q wide"><span class="topic">What customers want</span><blockquote>"Where customers want to shoot a WhatsApp ... We just don't have that right now."</blockquote><cite>Avremel, October 21</cite></div>
+    <div class="q"><span class="topic">What he asked for</span><blockquote>"I just want to implement having a WhatsApp number. If that means AI, then cool. That will take work away from me."</blockquote><cite>Avremel, October 21</cite></div>
+    <div class="q"><span class="topic">Why it never happened</span><blockquote>The phone company wanted to "transfer the number and put me out of a phone for a week."</blockquote><cite>Avremel, October 21</cite></div>
+    <div class="q"><span class="topic">The goal</span><blockquote>"our dream is to get the catering department a lot more known"</blockquote><cite>Avremel, October 21</cite></div>
+    <div class="q"><span class="topic">One job</span><blockquote>"the average catering job is around six and seven" <span style="color:var(--muted);font-weight:400">(thousand dollars)</span></blockquote><cite>Avremel, October 29</cite></div>
   </div>
 </div></section>
 
 <section id="found"><div class="wrap">
-  <h2>On Google, Holesome wins bagels. It is <span>missing from kosher catering</span>.</h2>
-  <p class="lead">We ran four searches on December 8. Anyone can run them again in a minute.</p>
+  <h2>Search for kosher catering in Crown Heights, <span>and Holesome isn't there.</span></h2>
+  <p class="lead">People find you for bagels in seconds. When they search for catering, Google sends them to someone else.</p>
   <div class="foundgrid">
     <div class="score">
       <div class="sh"><span>Google search check</span><span>December 8, 2026 · from Crown Heights</span></div>
-      <div class="row g"><span class="pill">Showing</span><span class="term">"bagels crown heights"</span><span class="res"><b>#1 on the map.</b> 957 Google reviews.</span></div>
-      <div class="row g"><span class="pill">Showing</span><span class="term">"bagel catering crown heights"</span><span class="res"><b>#2 on the map.</b> Behind a bagel shop with 739 reviews.</span></div>
-      <div class="row r"><span class="pill">Missing</span><span class="term">"kosher catering crown heights"</span><span class="res"><b>Not on the map or page one.</b> The three places shown have 144, 114 and 197 reviews.</span></div>
+      <div class="row r"><span class="pill">Missing</span><span class="term">"kosher catering crown heights"</span><span class="res"><b>Not on the map or page one.</b> The three shown have 144, 114 and 197 reviews.</span></div>
       <div class="row r"><span class="pill">Missing</span><span class="term">"kosher dairy catering brooklyn"</span><span class="res"><b>Not on the map or page one.</b></span></div>
-      <div class="sf">Results move a little with who searches and from where. These are the results we saw on December 8, 2026.</div>
+      <div class="row g"><span class="pill">Showing</span><span class="term">"bagel catering crown heights"</span><span class="res"><b>#2 on the map.</b> Only when the search says "bagel".</span></div>
+      <div class="row g"><span class="pill">Showing</span><span class="term">"bagels crown heights"</span><span class="res"><b>#1 on the map.</b></span></div>
     </div>
     <div class="read">
-      <h3>Why this happens</h3>
-      <p>In Google's results, Holesome shows as a <span class="cat">Bagel shop</span>, which is why it wins bagel searches. The places that show for kosher catering show as <span class="cat">Kosher</span> or <span class="cat">Caterer</span>.</p>
-      <p>Google says categories affect who it shows. That is the most likely reason Holesome is missing here, even with 957 reviews against 144, 114 and 197. Checking the full category list on the listing is the first thing we do with you.</p>
-      <p class="gq">"The categories you select affect your local ranking."<small>Google Business Profile Help</small></p>
+      <h3>Why</h3>
+      <p>Google knows Holesome as a <span class="cat">Bagel shop</span>. The places it shows for catering are listed as <span class="cat">Caterer</span> or <span class="cat">Kosher</span>.</p>
+      <p>The reviews are already there: 957, against 455 for the three it shows. Google just has nothing telling it that Holesome caters. That is what the SEO work fixes.</p>
     </div>
   </div>
   <div class="shots">
+    <figure><img src="img/search-kosher-catering.jpg" alt="Google results for kosher catering crown heights, without Holesome" loading="lazy"><figcaption><b>"kosher catering crown heights"</b> Holesome is not there.</figcaption></figure>
     <figure><img src="img/search-bagels.jpg" alt="Google results for bagels crown heights, with Holesome Bagels first" loading="lazy"><figcaption><b>"bagels crown heights"</b> Holesome is first.</figcaption></figure>
-    <figure><img src="img/search-kosher-catering.jpg" alt="Google results for kosher catering crown heights, without Holesome" loading="lazy"><figcaption><b>"kosher catering crown heights"</b> Holesome is not there. The three shown have 144, 197 and 114 reviews. Holesome has 957.</figcaption></figure>
   </div>
-  <p class="sf2">Real Google screenshots, taken December 8, 2026 from Crown Heights.</p>
+  <p class="sf2">Real Google screenshots, December 8, 2026, searched from Crown Heights.</p>
 </div></section>
 
 <section id="plan" class="white"><div class="wrap">
-  <h2>Get found for catering. <span>Answer every inquiry.</span> Hand Avremel a ready inquiry.</h2>
-  <p class="lead">Google can bring catering customers to a WhatsApp catering line, and the line makes sure none of them wait.</p>
+  <h2>Get found. <span>Answer every message.</span> Hand Avremel a ready inquiry.</h2>
+  <p class="lead">Google brings the catering customer to your WhatsApp. The assistant makes sure nobody waits.</p>
   <div class="flow">
-    <div class="fstep gen"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><div class="k">Get found</div><h3>Someone searches for kosher catering</h3><p>On Google or Google Maps, near Crown Heights.</p></div>
-    <div class="fstep gen"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="k">Get found</div><h3>Holesome is listed as a caterer</h3><p>With catering photos, services and a way to message you.</p></div>
-    <div class="fstep wa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg></div><div class="k">Answer</div><h3>They tap WhatsApp</h3><p>The chat opens on your catering line, day or night.</p></div>
-    <div class="fstep wa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><div class="k">Answer</div><h3>Your team or the assistant replies</h3><p>Date, headcount, address, style and dietary needs, collected.</p></div>
-    <div class="fstep av"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div><div class="k">Book</div><h3>Avremel gets a ready inquiry</h3><p>He quotes and books, like today. Every inquiry is counted.</p></div>
+    <div class="fstep gen"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div><div class="k">Get found</div><h3>Someone searches for kosher catering</h3><p>On Google or Google Maps.</p></div>
+    <div class="fstep gen"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="k">Get found</div><h3>Holesome shows up as a caterer</h3><p>With your catering photos and a WhatsApp link.</p></div>
+    <div class="fstep wa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg></div><div class="k">Answer</div><h3>They send a WhatsApp</h3><p>Day or night, typed or voice note.</p></div>
+    <div class="fstep wa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><div class="k">Answer</div><h3>The assistant answers in seconds</h3><p>And gets the date, headcount, address, style and dietary needs.</p></div>
+    <div class="fstep av"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div><div class="k">Book</div><h3>Avremel gets a text, ready to quote</h3><p>He quotes and books, like today.</p></div>
   </div>
   <div class="dom" id="dom" aria-label="From a search to a booked job">
     <div class="tile" style="--i:0;background:#ff5001">Search</div>
     <div class="tile lt" style="--i:1;background:#b0d462">Google listing</div>
     <div class="tile lt" style="--i:2;background:#7bbe4a">WhatsApp message</div>
-    <div class="tile" style="--i:3;background:#01224f">Answered in minutes</div>
+    <div class="tile" style="--i:3;background:#01224f">Answered in seconds</div>
     <div class="tile" style="--i:4;background:#597b0f">Booked job</div>
   </div>
   <p class="domcap">Each step tips the next one. Miss one and the rest never fall.</p>
-  <div class="legend"><span class="l1">Google catering work</span><span class="l2">WhatsApp catering line</span><span class="l3">Your team</span></div>
+  <div class="legend"><span class="l1">Catering SEO</span><span class="l2">WhatsApp catering line</span><span class="l3">Your team</span></div>
 </div></section>
 
-<section id="listing"><div class="wrap">
-  <span class="eyebrow">Part 1 · Get found</span>
-  <h2>What changes on your Google listing.</h2>
-  <p class="lead">Bagel shop stays your main category. We add catering next to it, and check your bagel searches before and after, so we both see if anything moves. To do this we ask to be added as a manager on your listing. You stay the owner.</p>
-  <div class="listing">
-    <div class="lcard before"><div class="lh">Today</div><div class="lb">
-      <div class="lname">Holesome Bagels</div><div class="lsub">333A Kingston Ave, Crown Heights · 957 reviews</div>
-      <div class="chips"><span class="chip main">Bagel shop</span></div>
-      <div class="lrow"><span>Category shown in search</span><span class="x">Bagel shop</span></div>
-      <div class="lrow"><span>Catering services listed</span><span class="x">To check together</span></div>
-      <div class="lrow"><span>Message button</span><span class="x">Not seen in search</span></div>
-    </div></div>
-    <div class="lcard after"><div class="lh">After setup</div><div class="lb">
-      <div class="lname">Holesome Bagels</div><div class="lsub">333A Kingston Ave, Crown Heights · 957 reviews</div>
-      <div class="chips"><span class="chip main">Bagel shop</span><span class="chip new">+ Caterer</span><span class="chip new">+ Kosher, if it fits</span></div>
-      <div class="lrow"><span>Catering services listed</span><span class="y">Prepped &amp; Delivered · Set &amp; Satisfied · Planned &amp; Orchestrated</span></div>
-      <div class="lrow"><span>Catering photos</span><span class="y">Your real spreads</span></div>
-      <div class="lrow"><span>Message link</span><span class="y">Opens your catering line, where Google allows it</span></div>
-      <span class="wabtn" title="Shown only if Google allows it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20z"/></svg>WhatsApp us about catering, if Google shows it</span>
-    </div></div>
+<section id="line"><div class="wrap">
+  <h2>You tried to get on WhatsApp. <span>Here is the way around it.</span></h2>
+  <p class="lead">WhatsApp checks a number by calling it, and your main line answers with a phone menu. The phone company's answer was to move your number and leave you without phones for a week. You don't have to do any of that.</p>
+  <div class="line2">
+    <div class="path p1"><span class="tag">You</span><h3>Get a catering number</h3><p>A regular mobile number from any phone company, in Holesome's name. We tell you exactly what to ask for. It's yours, whatever happens.</p></div>
+    <div class="path p2"><span class="tag">We</span><h3>Connect it and test it</h3><p>We put the number on WhatsApp and test it before anything else is built. Your main line, your phone menu and your phones stay exactly as they are.</p></div>
   </div>
-  <p class="lnote">A plain layout of the changes, not a screenshot. Every category and word is confirmed with you before it goes up.</p>
+  <div class="same">Your team can open any catering chat in WhatsApp and jump in. The number, the account and every chat are in Holesome's name. It starts with catering. If you later want the store on WhatsApp too, it runs on the same setup.</div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <span class="eyebrow">Part 2 · Answer every inquiry</span>
-  <h2>From a customer's message to a ready inquiry.</h2>
-  <p class="lead">A sample conversation, made up to show the flow. It is late on a weekday and nobody is at the desk.</p>
+<section id="how" class="white"><div class="wrap">
+  <h2>What it looks like at 9:47 on a Tuesday night.</h2>
+  <p class="lead">A sample conversation. Nobody is at the desk.</p>
   <div class="demo">
     <div>
       <div class="phone"><div class="screen">
@@ -582,18 +585,18 @@ nav a.go .sm{display:none}
         <div class="wa-input"><span>Message</span><i></i></div>
       </div></div>
       <div class="controls"><button class="primary" id="play">&#9654; Play conversation</button><button id="reset">Restart</button></div>
-      <p class="sample-tag">Green bubbles are Holesome. The label shows who wrote each one: the assistant, or Avremel from WhatsApp.</p>
+      <p class="sample-tag">Green bubbles are Holesome. The label shows who wrote each one: the assistant, or Avremel.</p>
     </div>
     <div>
       <div class="steps">
-        <div class="step"><b>1</b><div><h3>A customer taps "WhatsApp us"</h3><p>On your Google listing, Instagram or website. Each place gets its own link, so most inquiries show where they came from. The rest are counted as "unknown".</p></div></div>
-        <div class="step"><b>2</b><div><h3>Your team answers when they can</h3><p>In WhatsApp, like any chat. As soon as someone on your team replies in a chat, the assistant steps back from that chat on its own. If the chat goes quiet for a day, it picks up the next new message.</p></div></div>
-        <div class="step"><b>3</b><div><h3>When nobody can, the assistant answers</h3><p>Closed days, after hours, a busy rush. It says it is an automated assistant, asks the date, headcount, address, style and dietary needs. It understands voice notes as well as typed messages, and answers in English, Hebrew or Russian, whichever the customer writes in. It never gives a price, and kosher or allergy questions go to a person.</p></div></div>
-        <div class="step"><b>4</b><div><h3>Avremel gets a ready inquiry</h3><p>Everything in one short summary, plus the full chat in WhatsApp. He quotes and books, like today.</p></div></div>
+        <div class="step"><b>1</b><div><h3>A customer taps "WhatsApp us"</h3><p>On your Google listing, Instagram or website. Each place has its own link, so you see where each inquiry came from.</p></div></div>
+        <div class="step"><b>2</b><div><h3>The assistant answers in seconds</h3><p>It's AI, not a script. It understands voice notes, answers in English, Hebrew or Russian, and remembers what each customer already said. It knows your menu and event types. It never gives a price, and kosher or allergy questions always go to a person.</p></div></div>
+        <div class="step"><b>3</b><div><h3>Avremel gets a text</h3><p>The moment the inquiry is complete, Avremel gets a WhatsApp with everything in one summary, so he can quote right away.</p></div></div>
+        <div class="step"><b>4</b><div><h3>Your team takes over by replying</h3><p>When anyone on your team answers a chat, the assistant steps back from it on its own. No button, no new app.</p></div></div>
       </div>
       <div class="think"><span class="tl2">What the assistant is thinking</span><p id="think"></p></div>
       <div class="handoff" id="handoff">
-        <span class="tag">New catering inquiry · ready to quote</span>
+        <span class="tag">Text to Avremel · ready to quote</span>
         <h3>Office breakfast, 40 people</h3>
         <dl>
           <dt>Date</dt><dd>Thursday the 17th, ready by 8:30 AM</dd>
@@ -608,12 +611,11 @@ nav a.go .sm{display:none}
   </div>
 </div></section>
 
-
-<section id="panel" class="white"><div class="wrap">
-  <h2>See every message. <span>Pause the assistant any time.</span></h2>
-  <p class="lead">A simple page on your phone or computer, with a private login. It shows each day's messages and inquiries, and one switch turns the assistant off and on.</p>
+<section id="panel"><div class="wrap">
+  <h2>Every inquiry in one simple list. <span>Tap one for everything.</span></h2>
+  <p class="lead">Not a complicated system. One page on your phone or computer, with a private login. Tap any inquiry to see the details, the address on a map and the chat. One switch pauses the assistant.</p>
   <div class="panel">
-    <div class="ph"><b>Holesome catering · today</b><button class="sw" id="sw" type="button" aria-pressed="true"><i></i><span>Assistant on</span></button></div>
+    <div class="ph"><b>Holesome catering · inquiries</b><button class="sw" id="sw" type="button" aria-pressed="true"><i></i><span>Assistant on</span></button></div>
     <div class="pbody">
       <div class="pstats">
         <div class="pst"><div class="v">23</div><div class="l">Messages today</div></div>
@@ -621,98 +623,112 @@ nav a.go .sm{display:none}
         <div class="pst"><div class="v">9</div><div class="l">Answered by the assistant</div></div>
         <div class="pst"><div class="v">14</div><div class="l">Answered by your team</div></div>
       </div>
-      <div class="plist">
-        <div class="prow"><div class="t">Office breakfast, 40 people</div><div class="m">Thu the 17th · from your Google listing · 9:47 PM</div><span class="s ready">Ready to quote</span></div>
-        <div class="prow"><div class="t">Bris breakfast, about 80</div><div class="m">Sun the 20th · from Instagram · 7:15 AM</div><span class="s wait">Waiting on address</span></div>
-        <div class="prow"><div class="t">Office lunch, 25 people</div><div class="m">Tue the 22nd · from your website · 11:02 AM</div><span class="s team">Avremel replied</span></div>
-        <div class="prow"><div class="t">Birthday, about 30</div><div class="m">Date not set · typed the number in · 1:30 PM</div><span class="s paused">Paused in this chat</span></div>
+      <div class="ilist">
+        <details class="irow" open><summary><span class="t">Office breakfast, 40 people</span><span class="m">Thu the 17th · Google listing · 9:47 PM</span><span class="s ready">Ready to quote</span></summary>
+          <dl class="idet"><dt>When</dt><dd>Thursday the 17th, ready by 8:30 AM</dd><dt>Where</dt><dd>Midtown office, 3rd floor <a href="https://www.google.com/maps/search/Midtown+Manhattan" target="_blank" rel="noopener">Open in Maps</a></dd><dt>Style</dt><dd>Full table, set up by your team</dd><dt>Dietary</dt><dd>4 vegan guests</dd><dt>Asked</dt><dd>Price, and which hechsher</dd><dt>Chat</dt><dd>12 messages, 1 photo, 1 voice note <span class="ilink">Open in WhatsApp</span></dd></dl></details>
+        <details class="irow"><summary><span class="t">Bris breakfast, about 80</span><span class="m">Sun the 20th · Instagram · 7:15 AM</span><span class="s wait">Waiting on address</span></summary>
+          <dl class="idet"><dt>When</dt><dd>Sunday the 20th, 9:00 AM</dd><dt>Where</dt><dd>Not given yet. The assistant asked again this morning.</dd><dt>Style</dt><dd>Drop-off trays</dd><dt>Chat</dt><dd>7 messages <span class="ilink">Open in WhatsApp</span></dd></dl></details>
+        <details class="irow"><summary><span class="t">Office lunch, 25 people</span><span class="m">Tue the 22nd · Website · 11:02 AM</span><span class="s team">Avremel replied</span></summary>
+          <dl class="idet"><dt>When</dt><dd>Tuesday the 22nd, 12:30 PM</dd><dt>Where</dt><dd>Downtown Brooklyn <a href="https://www.google.com/maps/search/Downtown+Brooklyn" target="_blank" rel="noopener">Open in Maps</a></dd><dt>Status</dt><dd>Avremel sent a quote. The assistant is out of this chat.</dd></dl></details>
+        <details class="irow"><summary><span class="t">Birthday, about 30</span><span class="m">Date not set · Typed the number in · 1:30 PM</span><span class="s paused">Paused in this chat</span></summary>
+          <dl class="idet"><dt>Status</dt><dd>Paused by your team, to handle it yourselves.</dd></dl></details>
       </div>
     </div>
-    <div class="pnote">Sample layout with made-up numbers. Tap the switch to see it turn off.</div>
+    <div class="pnote">Sample with made-up numbers. Tap a row to open it, or the switch to pause.</div>
   </div>
-  <div class="pts">
-    <div><h3>Take over by replying</h3><p>Answer any chat in WhatsApp as usual. As soon as your reply goes out, the assistant steps back from that chat on its own, and picks it up again only after a day of quiet. If you both reply within the same few seconds, the customer may see one message from each.</p></div>
-    <div><h3>Pause everything, or one chat</h3><p>One switch for the whole line, for a holiday or a busy week. Or pause a single chat you want to handle yourself.</p></div>
-    <div><h3>Every inquiry in one list</h3><p>Date, headcount, where it came from and where it stands. The same numbers go into Menachem's monthly page.</p></div>
-  </div>
-</div></section>
-
-<section id="line"><div class="wrap">
-  <h2>Your own catering number, <span>connected to WhatsApp.</span></h2>
-  <p class="lead">Holesome gets its own new regular mobile number from any phone company, on its own plan. We connect it to WhatsApp. Your main number and phone menu stay exactly as they are, and your phones are never off.</p>
-  <div class="line2">
-    <div class="path p1"><span class="tag">You</span><h3>Get the number</h3><p>Pick up a regular mobile number from any phone company, on its own plan, in Holesome's name. We tell you exactly what to ask for. If you ever stop working with us, the number is yours.</p></div>
-    <div class="path p2"><span class="tag">We</span><h3>Connect it to WhatsApp</h3><p>This is Step 1. We set the number up as your WhatsApp catering line and test it before anything else is built.</p></div>
-  </div>
-  <div class="same">Your team sees every chat in the WhatsApp Business app on one smartphone at the shop, and the line, the account and every chat are in Holesome's name. This starts with catering. If you later want the store's customers on WhatsApp too, it runs on the same setup.</div>
 </div></section>
 
 <section id="why" class="white"><div class="wrap">
-  <h2>Why a smart assistant, <span>not just the WhatsApp app.</span></h2>
-  <p class="lead">The plain app only sends a canned away message, and then someone still has to answer. The assistant does the answering.</p>
+  <h2>Why AI, <span>not just the WhatsApp app.</span></h2>
+  <p class="lead">The plain app sends a canned away message, and then someone still has to answer. The assistant does the answering.</p>
   <div class="incl">
-    <div class="ibox plain"><h3>The plain WhatsApp app</h3><div class="when">What you get on your own</div>
+    <div class="ibox plain"><h3>The plain WhatsApp app</h3><div class="when">On its own</div>
       <ul class="ticks">
-        <li>A canned "we will get back to you" message</li>
-        <li>Someone on your team still has to answer, whenever they get to it</li>
-        <li>Details like date and headcount are chased by hand</li>
+        <li>A canned "we will get back to you"</li>
+        <li>Someone still answers, whenever they get to it</li>
+        <li>Date, headcount and address chased by hand</li>
       </ul>
     </div>
-    <div class="ibox"><h3>The assistant</h3><div class="when">What this proposal adds</div>
+    <div class="ibox"><h3>The assistant</h3><div class="when">What you get</div>
       <ul class="ticks">
-        <li>Answers in seconds, at any hour</li>
-        <li>Asks the date, headcount and address<small>Plus style and dietary needs.</small></li>
-        <li>Hands Avremel a ready inquiry, so he can quote right away</li>
+        <li>A real answer in seconds, at any hour</li>
+        <li>Understands voice notes, English, Hebrew and Russian</li>
+        <li>Collects every detail and texts Avremel a ready inquiry</li>
       </ul>
     </div>
   </div>
-  <div class="explain"><b>What it costs to do this with people</b><p>Covering WhatsApp with staff for just 2 hours a day costs about $1,020 a month at NYC minimum wage, and only during that shift. The assistant covers every hour of the day.</p></div>
-  <div class="facts">
-    <div class="stat"><div class="n">51%</div><div class="t">of customers expect a reply within an hour.</div><div class="src">Twilio, 2024</div></div>
-    <div class="stat"><div class="n">7x</div><div class="t">Businesses that answered within an hour were about 7 times more likely to qualify the lead.</div><div class="src">Harvard Business Review, 2011</div></div>
-    <div class="stat"><div class="n">70%</div><div class="t">Customers are 70% more likely to visit a business with a complete Google listing.</div><div class="src">Google</div></div>
+  <div class="cmp">
+    <h3>What it costs to answer every message with people</h3>
+    <div class="bars">
+      <div class="bar pk"><div class="bl"><b>Staff on WhatsApp every hour of the day</b><span>about $12,000 a month</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar wa"><div class="bl"><b>The assistant, every hour of the day</b><span>$350 a month</span></div><div class="bt"><div class="bf" style="width:3%"></div></div></div>
+    </div>
+    <small>Staff: 24 hours a day, 30 days, at New York City's $17 minimum wage, before taxes.</small>
   </div>
 </div></section>
 
-<section id="included"><div class="wrap">
-  <h2>The Google catering work, line by line.</h2>
-  <p class="lead">Almost all of it happens on your Google listing and the directories customers use. The one website piece is a catering page, which we put up ourselves.</p>
-  <div class="explain"><b>What "Google work" means, in plain words</b><p>When someone searches "kosher catering crown heights", Google shows three places on a map at the top. Google says it picks them by how well a listing matches the search, how close it is, and how well known the business is, and reviews are part of that. So the work is on your listing: the right categories and services, real catering photos, regular posts, and every review answered. No blog posts and no extra websites. For a local caterer, the map listing is where this work counts most.</p></div>
+<section id="safe"><div class="wrap">
+  <h2>Tested before it talks to a single customer.</h2>
+  <div class="nots">
+    <div><h3>We try to break it first</h3><p>Before launch we attack it the way someone with bad intentions would: we try to get it to give a price, promise something about kashrus, show another customer's details, or go off topic. It goes live only when it passes, and we run the same tests after every big change.</p></div>
+    <div><h3>Your customers' data stays yours</h3><p>Names, numbers, event details and chats are kept only to run your line. Never sold, never used to train any AI, deleted when you ask.</p></div>
+    <div><h3>Only your team gets in</h3><p>The inquiry list has a private login. Only Holesome and we can see it.</p></div>
+    <div><h3>It stays in its lane</h3><p>It only talks about Holesome catering. Prices, kosher and allergy answers always come from a person.</p></div>
+  </div>
+</div></section>
+
+<section id="seo" class="white"><div class="wrap">
+  <span class="eyebrow">Option 2</span>
+  <h2>Full catering SEO, every month. <span>Here is what's inside.</span></h2>
+  <div class="explain"><b>SEO, in plain words</b><p>SEO means showing up on Google when someone searches for what you sell. Today Google knows Holesome as a bagel shop. The work teaches Google that Holesome caters, on your Google listing, on your website and across the web, and keeps it up every month. All of it is aimed at catering searches like "kosher catering crown heights", "bris catering brooklyn" and "office breakfast catering".</p></div>
+  <div class="listing">
+    <div class="lcard before"><div class="lh">Your Google listing today</div><div class="lb">
+      <div class="lname">Holesome Bagels</div><div class="lsub">333A Kingston Ave, Crown Heights · 957 reviews</div>
+      <div class="chips"><span class="chip main">Bagel shop</span></div>
+      <div class="lrow"><span>Shows for catering searches</span><span class="x">No</span></div>
+      <div class="lrow"><span>WhatsApp link</span><span class="x">None</span></div>
+    </div></div>
+    <div class="lcard after"><div class="lh">After setup</div><div class="lb">
+      <div class="lname">Holesome Bagels</div><div class="lsub">333A Kingston Ave, Crown Heights · 957 reviews</div>
+      <div class="chips"><span class="chip main">Bagel shop</span><span class="chip new">+ Caterer</span><span class="chip new">+ Kosher</span></div>
+      <div class="lrow"><span>Catering services</span><span class="y">Prepped &amp; Delivered · Set &amp; Satisfied · Planned &amp; Orchestrated</span></div>
+      <div class="lrow"><span>Catering photos</span><span class="y">Your real spreads</span></div>
+      <div class="lrow"><span>WhatsApp link</span><span class="y">Opens your catering line</span></div>
+    </div></div>
+  </div>
+  <p class="lnote">Bagel shop stays your main category. Every change is confirmed with you before it goes up.</p>
   <div class="incl">
-    <div class="ibox"><h3>Setup</h3><div class="when">Once, at the start. Google can take some days to approve edits.</div>
+    <div class="ibox"><h3>Setup</h3><div class="when">Once, at the start</div>
       <ul class="ticks">
-        <li>Catering categories added next to Bagel shop<small>Bagel shop stays your main category.</small></li>
-        <li>Your three catering services and a catering description on the listing</li>
-        <li>Catering photos from your real spreads</li>
-        <li>A message link to your catering line on the listing, where Google allows it, plus Instagram</li>
-        <li>Same name, address, hours and phone on Apple Maps, Bing, Yelp and Facebook</li>
-        <li>A catering page on your website, written and put up by us<small>With an editor login for that page only. We change nothing else on the site.</small></li>
-        <li>A day-one search check, so we all know the starting line</li>
+        <li>Your Google listing set up for catering<small>Categories, your three services, catering photos and the WhatsApp link.</small></li>
+        <li>Catering pages on your website<small>One for each service, written by us for catering searches.</small></li>
+        <li>The behind-the-scenes fixes that help Google read those pages<small>Page titles, descriptions and the code Google reads.</small></li>
+        <li>The same name, address and hours on Apple Maps, Bing, Yelp and Facebook</li>
+        <li>A starting-line check of every catering search we track</li>
       </ul>
     </div>
     <div class="ibox"><h3>Every month</h3><div class="when">For as long as you keep it</div>
       <ul class="ticks">
+        <li>2 catering blog posts on your website<small>Like "What to order for a bris breakfast for 80". Each one is written for a search people actually make.</small></li>
         <li>4 catering posts on your Google listing</li>
-        <li>A written reply to every Google review<small>Good reviews go up after your quick OK. Bad reviews wait for your answer.</small></li>
-        <li>A short review request to every catering customer after their job<small>Sent to everyone, with no reward and no picking only happy customers, as Google requires.</small></li>
-        <li>Listing kept right: holiday hours, menu, new photos</li>
-        <li>A catering search check, the same searches every month</li>
-        <li>The one-page monthly report for Menachem</li>
+        <li>New catering photos, holiday hours and menu kept up to date</li>
+        <li>A ranking check on the same catering searches</li>
+        <li>A one-page report for Menachem by email, no login needed</li>
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Not included:</b> a new website or extra sites, paid ads, and blog posts.</p>
+  <p class="notinc"><b>Not included:</b> a new website, paid ads, or replying to reviews.</p>
 </div></section>
 
 <section id="monthly"><div class="wrap">
   <h2>One page, so you can see what is working.</h2>
-  <p class="lead">Menachem gets it by email once a month, no login needed. The control panel shows the day to day.</p>
+  <p class="lead">By email, no login needed. If a number goes the wrong way, it says so.</p>
   <div class="report">
-    <div class="rh"><b>Holesome catering · monthly page</b><span>Sample layout. Blank cells fill in after launch.</span></div>
+    <div class="rh"><b>Holesome catering · report</b><span>Sample layout. Blank cells fill in after launch.</span></div>
     <div class="rgrid">
       <div class="rbox">
         <h3>Catering inquiries, by where they came from</h3>
-        <table class="rt"><tr><th>Source</th><th>This month</th></tr>
+        <table class="rt"><tr><th>From</th><th>This month</th></tr>
           <tr><td>Google listing</td><td><span class="blank"></span></td></tr>
           <tr><td>Instagram</td><td><span class="blank"></span></td></tr>
           <tr><td>Website</td><td><span class="blank"></span></td></tr>
@@ -720,69 +736,28 @@ nav a.go .sm{display:none}
         </table>
       </div>
       <div class="rbox">
-        <h3>Your Google listing</h3>
-        <table class="rt"><tr><th>From Google's own report</th><th>This month</th></tr>
-          <tr><td>Calls</td><td><span class="blank"></span></td></tr>
-          <tr><td>Direction requests</td><td><span class="blank"></span></td></tr>
-          <tr><td>Website clicks</td><td><span class="blank"></span></td></tr>
-        </table>
-        <p class="rnote">Google counts a call as a tap on the call button.</p>
-      </div>
-      <div class="rbox">
         <h3>Where you show for catering searches</h3>
-        <table class="rt"><tr><th>Search</th><th>Dec 8</th><th>This month</th></tr>
-          <tr><td>bagels crown heights</td><td class="ok">#1 map</td><td><span class="blank"></span></td></tr>
-          <tr><td>bagel catering crown heights</td><td class="ok">#3 map</td><td><span class="blank"></span></td></tr>
+        <table class="rt"><tr><th>Search</th><th>Dec 8</th><th>Now</th></tr>
           <tr><td>kosher catering crown heights</td><td class="no">Not shown</td><td><span class="blank"></span></td></tr>
           <tr><td>kosher dairy catering brooklyn</td><td class="no">Not shown</td><td><span class="blank"></span></td></tr>
+          <tr><td>bagel catering crown heights</td><td class="ok">#2 map</td><td><span class="blank"></span></td></tr>
         </table>
         <p class="rnote">The December 8 column is our real check. It is the starting line.</p>
       </div>
-      <div class="rbox">
-        <h3>What we did</h3>
-        <ul class="did">
-          <li>A short list of every change made that month</li>
-          <li>To the listing, the WhatsApp line and the assistant's answers</li>
-          <li>Anything we need from you next month</li>
-        </ul>
-      </div>
     </div>
-    <div class="rf">One page, every month. If a number goes the wrong way, it says so.</div>
   </div>
-</div></section>
-
-<section id="not" class="white"><div class="wrap">
-  <h2>What you already have stays as it is.</h2>
-  <div class="nots">
-    <div><h3>No new website</h3><p>Your website stays your web team's. We add one catering page, with your OK, and touch nothing else.</p></div>
-    <div><h3>No change to your main line</h3><p>Your number is never moved and your phones are never off.</p></div>
-    <div><h3>No new software to learn</h3><p>Your team answers in WhatsApp, the app they already know. The control panel is one page with one switch.</p></div>
-    <div><h3>No prices, kosher or allergy answers from the assistant</h3><p>Those always come from a person on your team.</p></div>
-  </div>
-</div></section>
-
-
-<section id="next"><div class="wrap">
-  <h2>It starts with inquiries. <span>Later it can follow up after the event.</span></h2>
-  <p class="lead">Once the line is running, the same assistant can stay in touch after each job. These are add-ons, priced when you want them.</p>
-  <div class="pts">
-    <div><h3>The day after the event</h3><p>A short check-in: how did it go, and anything to do better next time? Every answer goes to Avremel.</p></div>
-    <div><h3>A review request</h3><p>A link to leave a Google review, sent to every customer, whatever they said in the check-in, as Google requires.</p></div>
-    <div><h3>Next year's event</h3><p>For customers who say yes to reminders, a note before their yearly event, so they book with you again.</p></div>
-  </div>
-  <div class="explain"><b>It gets sharper as it goes</b><p>Every month we read the questions customers actually asked and update what the assistant knows about your menu, events and policies. We update it by hand, so you always know what it knows.</p></div>
 </div></section>
 
 <section id="worth" class="white"><div class="wrap">
   <div class="worth">
     <div>
-      <div class="big">Eight months of both costs about <span>one and a half average catering jobs</span>, in sales.</div>
-      <p class="s">Avremel told us the average catering job is around six and seven thousand dollars, and that jobs run from about $3,000 to $15,000. Eight months of both options is $10,000. Eight months of the WhatsApp line alone is $4,050. Every inquiry on the catering line is counted, so each monthly page shows what came from this.</p>
+      <div class="big">Eight months of both costs about <span>one and a half catering jobs</span>.</div>
+      <p class="s">Avremel told us the average job is around six to seven thousand dollars. Eight months of both options is $10,000. Eight months of the WhatsApp line alone is $4,050, less than one job. Every inquiry is counted, so you see exactly what came from this.</p>
     </div>
     <div class="bars">
-      <div class="bar job"><div class="bl"><b>One average catering job, in sales</b><span>$6,000 to $7,000</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar pk"><div class="bl"><b>Option 2, 8 months, both</b><span>$10,000</span></div><div class="bt"><div class="bf"></div></div></div>
-      <div class="bar wa"><div class="bl"><b>Option 1, 8 months, WhatsApp line</b><span>$4,050</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar job"><div class="bl"><b>One average catering job</b><span>$6,000 to $7,000</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar pk"><div class="bl"><b>Option 2, 8 months, all in</b><span>$10,000</span></div><div class="bt"><div class="bf"></div></div></div>
+      <div class="bar wa"><div class="bl"><b>Option 1, 8 months, all in</b><span>$4,050</span></div><div class="bt"><div class="bf"></div></div></div>
     </div>
   </div>
   <div class="roi">
@@ -790,36 +765,34 @@ nav a.go .sm{display:none}
     <input type="range" id="jobs" min="0" max="12" step="1" value="3" aria-describedby="roiout">
     <div class="roiout" id="roiout">
       <div><span>Extra catering sales</span><b id="rs">$19,500</b></div>
-      <div><span>Cost of both, 8 months</span><b>$10,000</b></div>
+      <div><span>Both options, 8 months</span><b>$10,000</b></div>
       <div class="net"><span>Left over, in sales</span><b id="rn">$9,500</b></div>
     </div>
-    <small>Uses $6,500 a job, the middle of the average Avremel gave us. This is sales, not profit. Move the slider to your own number.</small>
+    <small>At $6,500 a job. This is sales, not profit. Move the slider to your own number.</small>
   </div>
 </div></section>
 
 <section id="when"><div class="wrap">
-  <h2>Line open in week one. Fully live within 45 days.</h2>
+  <h2>Answering customers in about 3 weeks.</h2>
   <div class="timeline">
-    <div class="tl"><div class="d">Day 1</div><h3>We start</h3><p>Step 1: you get your new catering number, and we connect it to WhatsApp.</p></div>
-    <div class="tl"><div class="d">Week 1</div><h3>The line goes live</h3><p>Customers can already WhatsApp you, with a greeting, an after-hours message and your menu. The connection is done, so the rest of the setup is paid now. No monthly fee yet.</p></div>
-    <div class="tl"><div class="d">Weeks 2 to 6</div><h3>The assistant joins</h3><p>The connection needs at least a week of normal use first, sometimes longer. Then the assistant connects, Google listing edits go in, and we test it with your team.</p></div>
-    <div class="tl"><div class="d">By day 45</div><h3>Fully live</h3><p>The assistant is answering. The 8 months and the monthly fee start here.</p></div>
+    <div class="tl"><div class="d">Week 1</div><h3>Your number goes on WhatsApp</h3><p>Customers can already message it and get a greeting. Option 2: the SEO setup starts the same week.</p></div>
+    <div class="tl"><div class="d">Weeks 2 to 3</div><h3>The assistant learns Holesome</h3><p>From 30 minutes with Avremel: menu, event types, and what it may and may not say. Then we run our security tests and try it with your team.</p></div>
+    <div class="tl"><div class="d">About week 3</div><h3>Live</h3><p>The assistant answers its first real customer. The 8 months and the monthly fee start that day. If WhatsApp's own checks take longer, the clock waits too.</p></div>
   </div>
-  <div class="need"><h3>What we need from you to start</h3>
+  <div class="need"><h3>What we need from you</h3>
     <ol>
-      <li>One smartphone at the shop for the WhatsApp Business app.</li>
-      <li>30 minutes with Avremel: menu, event types, and what the assistant may and may not say.</li>
-      <li>A new regular mobile number from any phone company, on its own plan.</li>
-      <li>Option 2 only: manager access on your Google listing (you stay the owner), and an editor login to your website for the catering page.</li>
+      <li>A new mobile number in Holesome's name. We tell you exactly what to ask for.</li>
+      <li>30 minutes with Avremel.</li>
+      <li>Option 2 only: manager access on your Google listing (you stay the owner) and editor access to your website.</li>
     </ol>
   </div>
 </div></section>
 
 <section id="who" class="white"><div class="wrap"><div class="who2">
   <h2>Who we are.</h2>
-  <p>You work with the founder directly, and the risk sits with us: your line is connected before you pay for the build, the 8 months start only when it is live, and your number, your customers and your data stay yours.</p>
+  <p>RelayOps AI builds AI systems for businesses. You work with the founder directly, start to finish.</p>
   <p>A $10 online gig can fill in a Google listing once. We do the work every month and show you a count you can check.</p>
-  <p>This is our best idea from our two calls. We also build integrations, workflows, CRMs and back-office systems when you are ready.</p>
+  <p>Catering is where we start because it's what you asked for. We also build integrations, workflows, CRMs, back-office systems and infrastructure, and consult on where AI fits the rest of the business.</p>
 </div></div></section>
 
 <section id="investment"><div class="wrap">
@@ -827,37 +800,35 @@ nav a.go .sm{display:none}
   <div class="opts">
     <div class="opt">
       <div class="on">Option 1</div><h3>WhatsApp catering line</h3>
-      <div class="price"><span class="amt">$1,250</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$350</span><span class="per">a month</span><span class="sep"></span><span class="was">Includes the WhatsApp connection and all running costs. 8 months: $4,050.</span></div>
+      <div class="price"><span class="amt">$1,250</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$350</span><span class="per">a month</span><span class="sep"></span><span class="was">8 months, all in: $4,050. Leads answered in seconds.</span></div>
       <ul class="ticks">
-        <li>WhatsApp on your own new catering number</li>
-        <li>The assistant for after hours, closed days and busy rushes: a first answer in seconds</li>
-        <li>Voice notes, and English, Hebrew or Russian</li>
-        <li>Up to 1,500 assistant replies a month included</li>
-        <li>Ready inquiries handed to Avremel</li>
-        <li>Every inquiry counted, with where it came from when the link shows it</li>
-        <li>The control panel: every message and inquiry, and a pause switch</li>
-        <li>The one-page monthly report</li>
+        <li>Your own WhatsApp catering number, connected and tested</li>
+        <li>The AI assistant: answers in seconds, any hour, typed or voice note, English, Hebrew or Russian</li>
+        <li>Each inquiry texted to Avremel, ready to quote</li>
+        <li>The inquiry list: tap for details, maps and the chat, plus a pause switch</li>
+        <li>Security tested before launch and after every big change</li>
+        <li>Up to 1,500 assistant replies a month</li>
+        <li>The WhatsApp connection and every running cost included</li>
+        <li>Support straight from the founder</li>
       </ul>
     </div>
     <div class="opt best"><span class="ribbon">Full catering package</span>
-      <div class="on">Option 2</div><h3>WhatsApp line + Google catering work</h3>
-      <div class="price"><span class="amt">$2,000</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,000</span><span class="per">a month</span><span class="sep"></span><span class="was">Just $250 a month more than the Google work alone, and the WhatsApp line comes with it. Includes the WhatsApp connection and all running costs. 8 months: $10,000.</span></div>
+      <div class="on">Option 2</div><h3>WhatsApp line + full catering SEO</h3>
+      <div class="price"><span class="amt">$2,000</span><span class="per">setup, once</span><span class="sep"></span><span class="amt">$1,000</span><span class="per">a month</span><span class="sep"></span><span class="was">8 months, all in: $10,000. Only $250 a month more than the SEO alone.</span></div>
       <ul class="ticks">
         <li>Everything in Option 1</li>
-        <li>The full Google catering setup</li>
-        <li>A catering page on your website, written and put up by us</li>
-        <li>Your details made the same on Apple Maps, Bing, Yelp and Facebook</li>
-        <li>The monthly Google work: 4 posts, a reply to every review, review requests, search checks</li>
-        <li>Google numbers and catering searches added to the monthly report</li>
+        <li>Catering SEO setup: Google listing, catering pages on your website, Apple Maps, Bing, Yelp and Facebook</li>
+        <li>Full catering SEO every month: 2 blog posts, 4 Google posts, listing kept up, ranking checks</li>
+        <li>The one-page report for Menachem</li>
       </ul>
     </div>
   </div>
-  <p class="notinc"><b>Taken separately:</b> the Google work alone is $750 setup and $750 a month. The two bought separately cost $10,800 over 8 months. Together they cost $10,000.</p>
+  <p class="notinc"><b>Taken separately:</b> the SEO alone is $750 setup and $750 a month. Bought separately, the two cost $10,800 over 8 months. Together, $10,000.</p>
   <div class="terms">
-    <div><b>How you pay</b>Step 1, connecting your line, is paid at the start. The rest of the setup is due only after your line is connected and answering. If WhatsApp cannot connect your number, Step 1 comes back to you.</div>
-    <div><b>How long</b>8-month minimum, starting the day the assistant is live and answering. Month to month after that.</div>
-    <div><b>Your customers' data</b>Names, numbers, event details and chats are kept only to run your line. They are yours, never sold, never used to train any AI, and deleted on request.</div>
-    <div><b>What the fee covers</b>Everything above, including the WhatsApp connection, all running costs and up to 1,500 assistant replies a month. If you ever need more, we talk first. The phone plan for your own number is between you and your phone company.</div>
+    <div><b>How you pay</b>Half the setup to start. The other half when the assistant answers its first real customer, and the monthly fee starts that day. If WhatsApp can't connect your number, your deposit comes back.</div>
+    <div><b>How long</b>8-month minimum, counted from the day the assistant is live. Month to month after that.</div>
+    <div><b>Support</b>Text Moses directly on WhatsApp. Answered the same business day. Changes to the menu or the assistant's answers made within 2 business days.</div>
+    <div><b>What's covered</b>Everything above, including the WhatsApp connection and every running cost. The phone plan for your catering number is between you and your phone company.</div>
   </div>
 </div></section>
 
